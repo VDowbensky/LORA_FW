@@ -36,7 +36,7 @@ uint8_t txmode;
 volatile uint8_t workmode;
 
 meshtastic_pkt_t txmessage;
-meshtastic_pkt_t rxmessage;
+//meshtastic_pkt_t rxmessage;
 void prepareTxPacket(void);
 void prepareAckPacket(void);
 void printcrcerror(void);
@@ -173,7 +173,7 @@ void process_rx_packet(void)
 			case PKT_MESHTASTIC:
 			decode_meshtastic_packet();
 			print_meshtastic_packet();
-			if(!master && rxmessage.destination_id == radioconfig.id) ack_request = true;
+			//if(!master && rxmessage.destination_id == radioconfig.id) ack_request = true;
 			break;
 			
 			case PKT_TESTING:
@@ -235,17 +235,17 @@ void prepareAckPacket(void)
 	{
 		case PKT_MESHTASTIC:
 		{
-			txmessage.destination_id = 0xffffffff;
-			txmessage.sender_id = radioconfig.id;
-			txmessage.packet_id = rxmessage.packet_id;
-			txmessage.relay_node = 0xff;
-			txmessage.next_hop = 1;
-			txmessage.channel_hash = 0x62;
-			txmessage.flags = (1 << HOPSTART_POS) | (4 << HOPLIMIT_POS); //for test
-			for(i = 0; i < 16; i++) txmessage.payload[i] = i+16;
-			txlen = 16 + i;
-			memcpy((void*)radio_txbuffer,(void*)&txmessage,txlen);
-			printf("ACK: %d\r\n",rxpacketnumber);
+//			txmessage.destination_id = 0xffffffff;
+//			txmessage.sender_id = radioconfig.id;
+//			txmessage.packet_id = rxmessage.packet_id;
+//			txmessage.relay_node = 0xff;
+//			txmessage.next_hop = 1;
+//			txmessage.channel_hash = 0x62;
+//			txmessage.flags = (1 << HOPSTART_POS) | (4 << HOPLIMIT_POS); //for test
+//			for(i = 0; i < 16; i++) txmessage.payload[i] = i+16;
+//			txlen = 16 + i;
+//			memcpy((void*)radio_txbuffer,(void*)&txmessage,txlen);
+//			printf("ACK: %d\r\n",rxpacketnumber);
 			break;
 		}
 		

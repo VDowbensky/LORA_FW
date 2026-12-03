@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <string.h>
 #include <stdbool.h>
+#include "aes.h"
 
 // ─── Key Structures ────────────────────────────────────────────────────────────
 
@@ -28,7 +29,7 @@ void meshBuildNonce(uint8_t nonce[16],uint32_t fromNode,uint32_t packetId);
  * Must encrypt a single 16-byte block: out = AES_encrypt(key, in).
  * key_bits is 128 or 256.
  */
-extern void mesh_aes_block_encrypt(const uint8_t *key,int key_bits,const uint8_t in[16],uint8_t out[16]);
+//extern void mesh_aes_block_encrypt(const uint8_t *key,int key_bits,const uint8_t in[16],uint8_t out[16]);
 /**
  * Software AES-CTR encrypt/decrypt in-place.
  */

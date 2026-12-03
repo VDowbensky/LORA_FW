@@ -2,7 +2,9 @@
 #define __MESHTASTIC_PACKET_H__
 
 #include <stdint.h>
+#include <stddef.h>
 #include <string.h>
+#include <stdbool.h>
 
 // ─── Flag Masks (RadioInterface.h:24-28) ───────────────────────────────────────
 

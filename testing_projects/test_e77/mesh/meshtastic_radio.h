@@ -102,7 +102,6 @@ typedef struct
   MeshPkiIdentity_t   pki;          // our x25519 keypair
   MeshNodeKeyStore_t  node_keys;    // known remote node public keys
   MeshRadioConfig_t   radioConfig;
-
 }MeshSession_t;
 
 void MeshSession_init(MeshRegion_t r,MeshModemPreset_t p,MeshRole_t rl,uint32_t node,int32_t slot);

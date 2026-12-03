@@ -1,7 +1,10 @@
 #ifndef __MESHTASTIC_CHANNEL_H__
 #define __MESHTASTIC_CHANNEL_H__
 
-#include "meshtastic_defs.h"
+//#include "meshtastic_defs.h"
+
+#include "bsp.h"
+#include "meshtastic_crypto.h"
 
 // ─── Constants ─────────────────────────────────────────────────────────────────
 

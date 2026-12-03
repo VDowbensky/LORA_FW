@@ -1,4 +1,5 @@
 #include "meshtastic.h"
+#include "meshtastic_channel.h"
 
 /**
  * The well-known 16-byte AES-128 default PSK (Channels.h:144).
@@ -83,8 +84,8 @@ MeshModemPreset_t preset;  // needed for default channel name resolution
 void MeshChannelTable_init(MeshModemPreset_t p) 
 {
   memset(channels, 0, sizeof(channels));
-  channels.count = 0;
-  channels.preset = p;
+  MeshChannelTable.count = 0;
+  MeshChannelTable.preset = p;
 }
 
 /**
@@ -109,8 +110,8 @@ const char* MeshChannelTable_effectiveName(uint8_t idx)
 int MeshChannelTable_addChannel(const char *name, const uint8_t *psk, uint8_t psk_len, bool primary) 
 {
   if (count >= MESH_MAX_CHANNELS) return -1;
-  MeshChannel *ch = &channels[count];
-  memset(ch, 0, sizeof(MeshChannel));
+  MeshChannel_t *ch = &channels[count];
+  memset(ch, 0, sizeof(MeshChannel_t));
   strncpy(ch->name, name ? name : "", sizeof(ch->name) - 1);
   if (psk && psk_len > 0 && psk_len <= sizeof(ch->psk_raw)) 
   {
@@ -146,7 +147,7 @@ int MeshChannelTable_addChannel(const char *name, const uint8_t *psk, uint8_t ps
 int MeshChannelTable_addDefaultChannel() 
 {
   uint8_t default_psk_idx = 1;
-  return addChannel("", &default_psk_idx, 1, true);
+  return MeshChannelTable_addChannel("", &default_psk_idx, 1, true);
 }
 
 /**
@@ -156,7 +157,7 @@ int MeshChannelTable_addDefaultChannel()
  * Returns the channel index if found, or -1 if no match.
  * On success, `out_key` is populated with the matching channel's key.
  */
-int MeshChannelTable_findByHash(uint8_t wire_hash, MeshCryptoKey *out_key) const 
+int MeshChannelTable_findByHash(uint8_t wire_hash, MeshCryptoKey_t *out_key)
 {
   for (uint8_t i = 0; i < count; i++) 
   {
@@ -193,8 +194,8 @@ int MeshChannelTable_tryDecrypt(const uint8_t *payload, uint16_t payload_len,
                uint8_t wire_hash,
                uint32_t from_node, uint32_t packet_id,
                uint8_t *out_plaintext,
-               MeshCryptoKey *out_key,
-               bool (*validate_fn)(const uint8_t *, uint16_t) = NULL)
+               MeshCryptoKey_t *out_key,
+               bool (*validate_fn)(const uint8_t *, uint16_t))
 {
   for (uint8_t i = 0; i < count; i++) 
   {

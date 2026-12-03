@@ -424,6 +424,11 @@
               <FileType>1</FileType>
               <FilePath>..\periph\encoder.c</FilePath>
             </File>
+            <File>
+              <FileName>aes.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\periph\aes.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -666,6 +671,16 @@
               <FileName>meshtastic.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\mesh\meshtastic.c</FilePath>
+            </File>
+            <File>
+              <FileName>meshtastic_crypto.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\mesh\meshtastic_crypto.c</FilePath>
+            </File>
+            <File>
+              <FileName>meshtastic_packet.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\mesh\meshtastic_packet.c</FilePath>
             </File>
           </Files>
         </Group>

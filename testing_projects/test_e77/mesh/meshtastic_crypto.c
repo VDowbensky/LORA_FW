@@ -35,7 +35,7 @@ void meshBuildNonce(uint8_t nonce[16], uint32_t fromNode, uint32_t packetId)
 /**
  * Software AES-CTR encrypt/decrypt in-place.
  */
-bool meshCryptCtr(const MeshCryptoKey *key, uint8_t nonce[16], uint8_t *data, uint16_t len)
+bool meshCryptCtr(const MeshCryptoKey_t *key, uint8_t nonce[16], uint8_t *data, uint16_t len)
 {
   if (key->length <= 0 || len == 0) return true;
   int key_bits = key->length * 8;
@@ -63,7 +63,7 @@ bool meshCryptCtr(const MeshCryptoKey *key, uint8_t nonce[16], uint8_t *data, ui
  * Decrypt a Meshtastic payload in-place.
  * `data` points to the encrypted payload (after the 16-byte header).
  */
-bool meshDecrypt(const MeshCryptoKey *key, uint32_t fromNode, uint32_t packetId, uint8_t *data, uint16_t len)
+bool meshDecrypt(const MeshCryptoKey_t *key, uint32_t fromNode, uint32_t packetId, uint8_t *data, uint16_t len)
 {
   uint8_t nonce[16];
   meshBuildNonce(nonce, fromNode, packetId);
@@ -73,7 +73,7 @@ bool meshDecrypt(const MeshCryptoKey *key, uint32_t fromNode, uint32_t packetId,
 /**
  * Encrypt a Meshtastic payload in-place. (CTR is symmetric.)
  */
-bool meshEncrypt(const MeshCryptoKey *key, uint32_t fromNode, uint32_t packetId, uint8_t *data, uint16_t len)
+bool meshEncrypt(const MeshCryptoKey_t *key, uint32_t fromNode, uint32_t packetId, uint8_t *data, uint16_t len)
 {
   return meshDecrypt(key, fromNode, packetId, data, len);
 }

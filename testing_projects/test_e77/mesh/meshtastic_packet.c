@@ -41,7 +41,7 @@ uint16_t meshBuildPacket(uint8_t *out,
                                       uint8_t next_hop, uint8_t relay_node,
                                       const uint8_t *payload, uint16_t payload_len)
 {
-  MeshPacketHeader *hdr = (MeshPacketHeader *)out;
+  MeshPacketHeader_t *hdr = (MeshPacketHeader_t *)out;
   hdr->to         = to;
   hdr->from       = from;
   hdr->id         = id;
@@ -53,6 +53,6 @@ uint16_t meshBuildPacket(uint8_t *out,
   hdr->next_hop   = next_hop;
   hdr->relay_node = relay_node;
 
-  memcpy(out + sizeof(MeshPacketHeader), payload, payload_len);
-  return sizeof(MeshPacketHeader) + payload_len;
+  memcpy(out + sizeof(MeshPacketHeader_t), payload, payload_len);
+  return sizeof(MeshPacketHeader_t) + payload_len;
 }
