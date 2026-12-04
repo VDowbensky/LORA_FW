@@ -8,7 +8,7 @@ int main(void)
 	init_power_clk();
 	init_peripherals();
 	delay_ms(100);
-	printf("\r\nMeshtastic sniffer\r\n");
+	printf("\r\nLoRa test platform\r\n");
 	printf("HW=%d,FW=%d.%d\r\n",HW_VERSION,FW_VERSION,FW_REVISION);
 	init_radio_specific();
 	led_on();

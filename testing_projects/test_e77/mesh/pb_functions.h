@@ -41,4 +41,8 @@ bool pb_writeString(uint32_t field, const char *str);
 bool pb_writeVarintField(uint32_t field, uint64_t val);
 bool pb_writeFixed32Field(uint32_t field, uint32_t val);
 
+extern uint16_t pb_read_pos;
+extern uint16_t pb_read_len;
+extern uint8_t pb_read_buf[];
+
 #endif

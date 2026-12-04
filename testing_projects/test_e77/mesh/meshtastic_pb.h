@@ -95,8 +95,19 @@ typedef struct
   MeshDeviceMetrics_t device_metrics;
 }MeshTelemetry_t;
 
+typedef struct
+{
+  char buf[256];
+	uint8_t len;
+}MeshTextMessage_t;
+
+bool meshDecodeTextMessage(const uint8_t *buf,uint16_t len,MeshTextMessage_t *out);
+
 bool meshDecodeDeviceMetrics(const uint8_t *buf, uint16_t len,MeshDeviceMetrics_t *out);
 bool meshDecodeTelemetry(const uint8_t *buf, uint16_t len, MeshTelemetry_t *out);
+
+//bool meshDecodeDeviceMetrics(const uint8_t *buf,MeshDeviceMetrics_t *out);
+//bool meshDecodeTelemetry(const uint8_t *buf,MeshTelemetry_t *out);
 
 /**
  * Encode a meshtastic.Data protobuf.

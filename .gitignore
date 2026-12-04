@@ -8,3 +8,4 @@
 *.htm
 
 /mesh_sniffer/FW_E77_UART2/Objects
+*.scvd

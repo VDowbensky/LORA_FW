@@ -16,6 +16,10 @@
 bool meshDecodeData(const uint8_t *buf,uint16_t len,MeshData_t *out) 
 {
   memset(out, 0, sizeof(MeshData_t));
+	pb_read_pos = 0;
+	pb_read_len = len;
+	memset(pb_read_buf, 0,256);
+	memcpy(pb_read_buf,buf,len);
   while (!pb_exhausted()) 
   {
     uint32_t field; 
@@ -85,11 +89,12 @@ bool meshValidateData(const uint8_t *plaintext,uint16_t len)
 
 // ─── Position ──────────────────────────────────────────────────────────────────
 
-MeshPosition_t MeshPosition;
-
 bool meshDecodePosition(const uint8_t *buf,uint16_t len,MeshPosition_t *out) 
+//bool meshDecodePosition(const uint8_t *buf,MeshPosition_t *out) 
 {
-  memset(out, 0, sizeof(MeshPosition_t));
+	pb_read_pos = 0;
+	pb_read_len = len;
+	memset(out, 0, sizeof(MeshPosition_t));
   while (!pb_exhausted()) 
   {
     uint32_t field; 
@@ -141,11 +146,11 @@ bool meshDecodePosition(const uint8_t *buf,uint16_t len,MeshPosition_t *out)
 
 // ─── User / NodeInfo ───────────────────────────────────────────────────────────
 
-MeshUser_t MeshUser;
-
 bool meshDecodeUser(const uint8_t *buf,uint16_t len,MeshUser_t *out) 
 {
-  memset(out, 0, sizeof(MeshUser_t));
+	memset(out, 0, sizeof(MeshUser_t));
+	pb_read_pos = 0;
+	pb_read_len = len;
   while (!pb_exhausted()) 
   {
     uint32_t field; 
@@ -191,12 +196,12 @@ bool meshDecodeUser(const uint8_t *buf,uint16_t len,MeshUser_t *out)
 
 // ─── Telemetry (Device Metrics subset) ─────────────────────────────────────────
 
-MeshDeviceMetrics_t MeshDeviceMetrics;
-MeshTelemetry_t MeshTelemetry;
-
 bool meshDecodeDeviceMetrics(const uint8_t *buf,uint16_t len,MeshDeviceMetrics_t *out)
+//bool meshDecodeDeviceMetrics(const uint8_t *buf,MeshDeviceMetrics_t *out)
 {
   memset(out,0,sizeof(MeshDeviceMetrics_t));
+	pb_read_pos = 0;
+	pb_read_len = len;
   while (!pb_exhausted()) 
   {
     uint32_t field; uint8_t wtype;
@@ -241,6 +246,8 @@ bool meshDecodeDeviceMetrics(const uint8_t *buf,uint16_t len,MeshDeviceMetrics_t
 bool meshDecodeTelemetry(const uint8_t *buf,uint16_t len,MeshTelemetry_t *out)
 {
   memset(out,0,sizeof(MeshTelemetry_t));
+	pb_read_pos = 0;
+	pb_read_len = len;
   while (!pb_exhausted()) 
   {
     uint32_t field; 
@@ -255,9 +262,10 @@ bool meshDecodeTelemetry(const uint8_t *buf,uint16_t len,MeshTelemetry_t *out)
         
       case 2: 
       { // device_metrics (submessage)
-        PbCursor_t sub;
-        if (!pb_readLengthDelimited(&sub)) return false;
-        out->has_device_metrics = meshDecodeDeviceMetrics(sub.buf,sub.len,&out->device_metrics);
+				//pb_read_pos = 0;
+				//pb_read_len = len;
+        //if (!pb_readLengthDelimited(&sub)) return false;
+        //out->has_device_metrics = meshDecodeDeviceMetrics(sub.buf,sub.len,&out->device_metrics);
         break;
       }
       default:
@@ -266,6 +274,13 @@ bool meshDecodeTelemetry(const uint8_t *buf,uint16_t len,MeshTelemetry_t *out)
     }
   }
   return true;
+}
+
+bool meshDecodeTextMessage(const uint8_t *buf,uint16_t len,MeshTextMessage_t *out)
+{
+	out->len = pb_read_buf[3];
+	snprintf(out->buf,len+3,"%s\r\n",buf);
+	return true;
 }
 
 /**
