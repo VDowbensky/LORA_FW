@@ -95,6 +95,7 @@ bool meshDecodePosition(const uint8_t *buf,uint16_t len,MeshPosition_t *out)
 	pb_read_pos = 0;
 	pb_read_len = len;
 	memset(out, 0, sizeof(MeshPosition_t));
+	memcpy(pb_read_buf,buf,len);
   while (!pb_exhausted()) 
   {
     uint32_t field; 
@@ -119,9 +120,11 @@ bool meshDecodePosition(const uint8_t *buf,uint16_t len,MeshPosition_t *out)
       case 3: 
       { // altitude (int32 varint)
         uint64_t v;
-        if (!pb_readVarint(&v)) return false;
-        // zigzag decode for sint32
-        out->altitude = (int32_t)((v >> 1) ^ -(int32_t)(v & 1));
+				if (wtype != 0) return false;
+				if (!pb_readVarint(&v)) return false;
+				// zigzag decode for sint32
+				//out->altitude = (int32_t)((v >> 1) ^ -(int32_t)(v & 1));
+				out->altitude = (int32_t)(uint32_t)v;
         break;
       }
       case 4: 
@@ -129,13 +132,34 @@ bool meshDecodePosition(const uint8_t *buf,uint16_t len,MeshPosition_t *out)
         if (!pb_readFixed32(&out->time)) return false;
         break;
       }
-      case 12: 
-      { // precision_bits (uint32 varint)
-        uint64_t v;
-        if (!pb_readVarint(&v)) return false;
-        out->precision_bits = (uint32_t)v;
-        break;
-      }
+			case 9: 
+			{  // altitude_hae (sint32 zigzag)  [FIX-2]
+				if (wtype != 0) return false;
+				uint64_t v;
+				if (!pb_readVarint(&v)) return false;
+				out->altitude_hae = (int32_t)((v >> 1) ^ -(int32_t)(v & 1));
+				break;
+			}
+//      case 12: 
+//      { // precision_bits (uint32 varint)
+//        uint64_t v;
+//        if (!pb_readVarint(&v)) return false;
+//        out->precision_bits = (uint32_t)v;
+//        break;
+//      }
+			case 23: 
+			{ // precision_bits (uint32 varint)  [VAL-2]
+				// Field 23, not 12. Every position packet seen on a live
+				// mesh carries its precision here and none uses field 12
+				// (docs/VALIDATION.md); reading 12 reported 0 for all of
+				// them. Field 12 is not read: it falls through to the
+				// unknown-field skip below.
+				if (wtype != 0) return false;
+				uint64_t v;
+				if (!pb_readVarint(&v)) return false;
+				out->precision_bits = (uint32_t)v;
+				break;
+			}
       default:
       if (!pb_skipField(wtype)) return false;
       break;
@@ -148,9 +172,10 @@ bool meshDecodePosition(const uint8_t *buf,uint16_t len,MeshPosition_t *out)
 
 bool meshDecodeUser(const uint8_t *buf,uint16_t len,MeshUser_t *out) 
 {
-	memset(out, 0, sizeof(MeshUser_t));
 	pb_read_pos = 0;
 	pb_read_len = len;
+	memset(out, 0, sizeof(MeshUser_t));
+	memcpy(pb_read_buf,buf,len);
   while (!pb_exhausted()) 
   {
     uint32_t field; 
@@ -170,6 +195,15 @@ bool meshDecodeUser(const uint8_t *buf,uint16_t len,MeshUser_t *out)
       case 3: // short_name
       if (!pb_readString(out->short_name, sizeof(out->short_name), &slen)) return false;
       break;
+			
+			case 4: 
+			{  // macaddr (6 fixed bytes)  [FIX-5]
+				if (wtype != 2) return false;
+				uint16_t n = 0;
+				if (!pb_readBytes(out->macaddr, sizeof(out->macaddr), &n)) return false;
+				out->has_macaddr = (n > 0) ? 1 : 0;
+				break;
+			}
       
       case 5: 
       { // hw_model
@@ -178,6 +212,23 @@ bool meshDecodeUser(const uint8_t *buf,uint16_t len,MeshUser_t *out)
         out->hw_model = (uint16_t)v;
         break;
       }
+			
+			case 6: 
+			{  // is_licensed (bool)  [FIX-5]
+				if (wtype != 0) return false;
+				uint64_t v;
+				if (!pb_readVarint(&v)) return false;
+				out->is_licensed = (v != 0);
+				break;
+			}
+			case 7: 
+			{  // role (varint enum)  [FIX-5]
+				if (wtype != 0) return false;
+				uint64_t v;
+				if (!pb_readVarint(&v)) return false;
+				out->role = (uint8_t)v;
+				break;
+			}
       
       case 8: 
       { // public_key
@@ -185,6 +236,15 @@ bool meshDecodeUser(const uint8_t *buf,uint16_t len,MeshUser_t *out)
         out->public_key_len = (uint8_t)slen;
         break;
       }
+			
+			case 9: 
+			{  // is_unmessagable (bool)  [FIX-5]
+				if (wtype != 0) return false;
+				uint64_t v;
+				if (!pb_readVarint(&v)) return false;
+				out->is_unmessagable = (v != 0);
+				break;
+			}
       
       default:
       if (!pb_skipField(wtype)) return false;
@@ -199,9 +259,10 @@ bool meshDecodeUser(const uint8_t *buf,uint16_t len,MeshUser_t *out)
 bool meshDecodeDeviceMetrics(const uint8_t *buf,uint16_t len,MeshDeviceMetrics_t *out)
 //bool meshDecodeDeviceMetrics(const uint8_t *buf,MeshDeviceMetrics_t *out)
 {
-  memset(out,0,sizeof(MeshDeviceMetrics_t));
 	pb_read_pos = 0;
 	pb_read_len = len;
+  memset(out,0,sizeof(MeshDeviceMetrics_t));
+	memcpy(pb_read_buf,buf,len);
   while (!pb_exhausted()) 
   {
     uint32_t field; uint8_t wtype;
@@ -245,9 +306,10 @@ bool meshDecodeDeviceMetrics(const uint8_t *buf,uint16_t len,MeshDeviceMetrics_t
 
 bool meshDecodeTelemetry(const uint8_t *buf,uint16_t len,MeshTelemetry_t *out)
 {
-  memset(out,0,sizeof(MeshTelemetry_t));
 	pb_read_pos = 0;
 	pb_read_len = len;
+  memset(out,0,sizeof(MeshTelemetry_t));
+	memcpy(pb_read_buf,buf,len);
   while (!pb_exhausted()) 
   {
     uint32_t field; 
@@ -259,13 +321,59 @@ bool meshDecodeTelemetry(const uint8_t *buf,uint16_t len,MeshTelemetry_t *out)
       case 1: // time
       if (!pb_readFixed32(&out->time)) return false;
       break;
-        
       case 2: 
       { // device_metrics (submessage)
 				//pb_read_pos = 0;
-				//pb_read_len = len;
-        //if (!pb_readLengthDelimited(&sub)) return false;
-        //out->has_device_metrics = meshDecodeDeviceMetrics(sub.buf,sub.len,&out->device_metrics);
+				uint64_t slen;
+				if (!pb_readVarint(&slen)) return false;
+				if (pb_remaining() < slen) return false;
+				pb_read_len = slen + pb_read_pos;
+				while (!pb_exhausted()) 
+				{
+					uint32_t fld; 
+					uint8_t wt;
+					if (!pb_readTag(&fld, &wt)) return false;
+					switch (fld) 
+					{
+            case 1: 
+						{  // battery_level (uint32 varint)
+							if (wt != 0) return false;
+							uint64_t v;
+							if (!pb_readVarint(&v)) return false;
+							out->device_metrics.battery_level = (uint32_t)v;
+							break;
+            }
+            case 2: 
+						{  // voltage (float)
+							if (wt != 5) return false;
+							if (!pb_readFloat(&out->device_metrics.voltage)) return false;
+							break;
+            }
+            case 3: 
+						{  // channel_utilization (float)
+							if (wt != 5) return false;
+							if (!pb_readFloat(&out->device_metrics.channel_utilization)) return false;
+							break;
+            }
+            case 4: 
+						{  // air_util_tx (float)
+							if (wt != 5) return false;
+							if (!pb_readFloat(&out->device_metrics.air_util_tx)) return false;
+							break;
+						}
+            case 5: 
+						{  // uptime_seconds (uint32 varint)
+							if (wt != 0) return false;
+							uint64_t v;
+							if (!pb_readVarint(&v)) return false;
+							out->device_metrics.uptime_seconds = (uint32_t)v;
+							break;
+            }
+            default:
+						if (!pb_skipField(wt)) return false;
+						break;
+					}
+				}
         break;
       }
       default:
@@ -278,8 +386,45 @@ bool meshDecodeTelemetry(const uint8_t *buf,uint16_t len,MeshTelemetry_t *out)
 
 bool meshDecodeTextMessage(const uint8_t *buf,uint16_t len,MeshTextMessage_t *out)
 {
-	out->len = pb_read_buf[3];
+	out->len = buf[3];
 	snprintf(out->buf,len+3,"%s\r\n",buf);
+	return true;
+}
+
+bool meshDecodeRouting(const uint8_t* buf, size_t len, MeshRouting_t* out) 
+{
+	if (out == NULL) return false;
+	out->has_error = false;
+	out->error = MESH_ROUTING_NONE;
+	pb_read_pos = 0;
+	pb_read_len = len;
+  memset(out,0,sizeof(MeshRouting_t));
+	memcpy(pb_read_buf,buf,len);
+	while (!pb_exhausted()) 
+	{
+		uint32_t field; uint8_t wtype;
+		if (!pb_readTag(&field, &wtype)) return false;
+		switch (field) 
+		{
+			case 1:  // route_request — skip (RouteDiscovery decode deferred)
+			case 2:  // route_reply   — skip
+			if (!pb_skipField(wtype)) return false;
+			break;
+			
+			case 3: 
+			{  // error_reason (varint enum)
+				if (wtype != 0) return false;
+				uint64_t v;
+				if (!pb_readVarint(&v)) return false;
+				out->error = (MeshRoutingError_t)(uint8_t)v;
+				out->has_error = true;
+				break;
+			}
+			default:
+			if (!pb_skipField(wtype)) return false;
+			break;
+		}
+	}
 	return true;
 }
 

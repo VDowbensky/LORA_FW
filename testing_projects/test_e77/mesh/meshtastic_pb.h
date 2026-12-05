@@ -24,6 +24,25 @@ typedef enum
   PORT_NEIGHBORINFO      = 71,
 }MeshPortNum_t;
 
+typedef enum
+{
+	MESH_ROUTING_NONE                  = 0,
+	MESH_ROUTING_NO_ROUTE              = 1,
+	MESH_ROUTING_GOT_NAK               = 2,
+	MESH_ROUTING_TIMEOUT               = 3,
+	MESH_ROUTING_NO_INTERFACE          = 4,
+	MESH_ROUTING_MAX_RETRANSMIT        = 5,
+	MESH_ROUTING_NO_CHANNEL            = 6,
+	MESH_ROUTING_TOO_LARGE             = 7,
+	MESH_ROUTING_NO_RESPONSE           = 8,
+	MESH_ROUTING_DUTY_CYCLE_LIMIT      = 9,
+	MESH_ROUTING_BAD_REQUEST           = 32,
+	MESH_ROUTING_NOT_AUTHORIZED        = 33,
+	MESH_ROUTING_PKI_FAILED            = 34,
+	MESH_ROUTING_PKI_UNKNOWN_PUBKEY    = 35,
+	MESH_ROUTING_RATE_LIMIT_EXCEEDED   = 38,
+}MeshRoutingError_t;
+
 // ─── Meshtastic Data Envelope ──────────────────────────────────────────────────
 
 /**
@@ -73,6 +92,11 @@ typedef struct
   uint16_t hw_model;       // HardwareModel enum    (varint, field 5)
   uint8_t  public_key[32]; //                        (bytes, field 8)
   uint8_t  public_key_len;
+	uint8_t  macaddr[6];
+	uint8_t  has_macaddr;
+	bool     is_licensed;
+	uint8_t  role;
+	bool     is_unmessagable;
 }MeshUser_t;
 
 bool meshDecodeUser(const uint8_t *buf, uint16_t len, MeshUser_t *out);
@@ -129,6 +153,14 @@ uint16_t meshEncodeUser(uint8_t *buf, uint16_t capacity,
                                      const char *short_name, uint16_t hw_model,
                                      const uint8_t *public_key,
                                      uint8_t public_key_len);
-                                     
+																		 
+																		 
+typedef struct 
+{
+	bool has_error;
+	MeshRoutingError_t error;
+}MeshRouting_t;  
+
+bool meshDecodeRouting(const uint8_t* buf, size_t len, MeshRouting_t* out);
                                      
 #endif
