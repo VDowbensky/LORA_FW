@@ -56,7 +56,7 @@ void decode_meshtastic_packet(void)
 			{
 				case PORT_TEXT_MESSAGE:
 				{
-					meshDecodeTextMessage(&MeshData.payload,MeshData.payload_len,&textmessage);
+					meshDecodeTextMessage((const uint8_t*)&MeshData.payload,MeshData.payload_len,&textmessage);
 					break;
 				}
 				case PORT_POSITION:
