@@ -171,7 +171,7 @@ void print_meshtastic_packet(void)
 			{
 				uint32_t days,hours,mins,secs;
 				uint32_t tmp;
-				printf("Batt=%d,V=%.2f,ChUtil=%.2f,AirUtil=%.2f\r\n",telemetry.device_metrics.battery_level,telemetry.device_metrics.voltage,telemetry.device_metrics.channel_utilization,
+				printf("Batt=%d%%,V=%.2f,ChUtil=%.2f,AirUtil=%.2f\r\n",telemetry.device_metrics.battery_level,telemetry.device_metrics.voltage,telemetry.device_metrics.channel_utilization,
 							telemetry.device_metrics.air_util_tx);
 				days = telemetry.device_metrics.uptime_seconds / 86400;
 				tmp = telemetry.device_metrics.uptime_seconds % 86400;
