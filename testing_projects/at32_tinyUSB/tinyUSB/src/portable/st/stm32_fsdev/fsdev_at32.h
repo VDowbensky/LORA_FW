@@ -29,10 +29,8 @@
 
 #if CFG_TUSB_MCU == OPT_MCU_AT32F403A_407
   #include "at32f403a_407.h"
-
 #elif CFG_TUSB_MCU == OPT_MCU_AT32F413
   #include "at32f413.h"
-
 #endif
 
 #define FSDEV_USE_SBUF_ISO 0

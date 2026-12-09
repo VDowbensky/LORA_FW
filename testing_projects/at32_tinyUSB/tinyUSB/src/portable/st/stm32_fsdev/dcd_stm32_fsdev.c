@@ -322,11 +322,21 @@ static void handle_ctr_rx(uint32_t ep_id) {
   uint16_t         pma_addr = (uint16_t)btable_get_addr(ep_id, buf_id);
   fsdev_pma_buf_t *pma_buf  = PMA_BUF_AT(pma_addr);
 
-  if (xfer->ff) {
-    tu_hwfifo_read_to_fifo(pma_buf, xfer->ff, rx_count, NULL);
-  } else {
-    tu_hwfifo_read(pma_buf, xfer->buffer + xfer->queued_len, rx_count, NULL);
-  }
+//  if (xfer->ff) {
+//    tu_hwfifo_read_to_fifo(pma_buf, xfer->ff, rx_count, NULL);
+//  } else {
+//    tu_hwfifo_read(pma_buf, xfer->buffer + xfer->queued_len, rx_count, NULL);
+//  }
+//	
+ if (xfer->ff) 
+	{
+    uint8_t temp_buf[64];
+    TU_ASSERT(rx_count <= sizeof(temp_buf), );
+    tu_hwfifo_read(pma_buf, temp_buf, rx_count, NULL);
+    tu_fifo_write_n(xfer->ff, temp_buf, rx_count);
+  } 
+	else tu_hwfifo_read(pma_buf, xfer->buffer + xfer->queued_len, rx_count, NULL);
+	
   xfer->queued_len += rx_count;
 
   if ((rx_count < xfer->max_packet_size) || (xfer->queued_len >= xfer->total_len)) {
@@ -715,13 +725,21 @@ static void dcd_transmit_packet(xfer_ctl_t *xfer, uint16_t ep_ix) {
   uint16_t         addr_ptr = (uint16_t)btable_get_addr(ep_ix, buf_id);
   fsdev_pma_buf_t *pma_buf  = PMA_BUF_AT(addr_ptr);
 
-  if (xfer->ff) {
-    tu_hwfifo_write_from_fifo(pma_buf, xfer->ff, len, NULL);
-  } else {
-    tu_hwfifo_write(pma_buf, &(xfer->buffer[xfer->queued_len]), len, NULL);
-  }
+//  if (xfer->ff) {
+//    tu_hwfifo_write_from_fifo(pma_buf, xfer->ff, len, NULL);
+//  } else {
+//    tu_hwfifo_write(pma_buf, &(xfer->buffer[xfer->queued_len]), len, NULL);
+//  }
+	
+	if (xfer->ff) 
+	{
+    uint8_t temp_buf[64];
+    tu_fifo_read_n(xfer->ff, temp_buf, len);
+    tu_hwfifo_write(pma_buf, temp_buf, len, NULL);
+  } 
+	else tu_hwfifo_write(pma_buf, &(xfer->buffer[xfer->queued_len]), len, NULL);
+	
   xfer->queued_len += len;
-
   btable_set_count(ep_ix, buf_id, len);
   ep_change_status(&ep_reg, TUSB_DIR_IN, EP_STAT_VALID);
 

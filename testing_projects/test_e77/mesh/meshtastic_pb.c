@@ -106,13 +106,15 @@ bool meshDecodePosition(const uint8_t *buf,uint16_t len,MeshPosition_t *out)
       case 1: 
       { // latitude_i (sfixed32)
         uint32_t v;
-        if (!pb_readFixed32(&v)) return false;
+        if (wtype != 5) return false;
+				if (!pb_readFixed32(&v)) return false;
         out->latitude_i = (int32_t)v;
         break;
       }
       case 2: 
       { // longitude_i (sfixed32)
         uint32_t v;
+				if (wtype != 5) return false;
         if (!pb_readFixed32(&v)) return false;
         out->longitude_i = (int32_t)v;
         break;
@@ -129,6 +131,7 @@ bool meshDecodePosition(const uint8_t *buf,uint16_t len,MeshPosition_t *out)
       }
       case 4: 
       { // time (fixed32)
+				if (wtype != 5) return false;
         if (!pb_readFixed32(&out->time)) return false;
         break;
       }
@@ -185,14 +188,17 @@ bool meshDecodeUser(const uint8_t *buf,uint16_t len,MeshUser_t *out)
     switch (field) 
     {
       case 1: // id
+			if (wtype != 2) return false;
       if (!pb_readString(out->id, sizeof(out->id), &slen)) return false;
       break;
       
       case 2: // long_name
-      if (!pb_readString(out->long_name, sizeof(out->long_name), &slen)) return false;
+      if (wtype != 2) return false;
+			if (!pb_readString(out->long_name, sizeof(out->long_name), &slen)) return false;
       break;
       
       case 3: // short_name
+			if (wtype != 2) return false;
       if (!pb_readString(out->short_name, sizeof(out->short_name), &slen)) return false;
       break;
 			
@@ -208,8 +214,10 @@ bool meshDecodeUser(const uint8_t *buf,uint16_t len,MeshUser_t *out)
       case 5: 
       { // hw_model
         uint64_t v;
+				if (wtype != 0) return false;
         if (!pb_readVarint(&v)) return false;
-        out->hw_model = (uint16_t)v;
+        //out->hw_model = (uint16_t)v;
+				out->hw_model = (v > 0xFFFFu) ? (uint16_t)0xFFFFu : (uint16_t)v;
         break;
       }
 			
@@ -226,13 +234,16 @@ bool meshDecodeUser(const uint8_t *buf,uint16_t len,MeshUser_t *out)
 				if (wtype != 0) return false;
 				uint64_t v;
 				if (!pb_readVarint(&v)) return false;
-				out->role = (uint8_t)v;
+				//out->role = (uint8_t)v;
+				out->role = (v > 0xFFu) ? (uint8_t)0xFFu : (uint8_t)v;   // saturates, as hw_model does
 				break;
 			}
       
       case 8: 
       { // public_key
+				if (wtype != 2) return false;
         if (!pb_readBytes(out->public_key, sizeof(out->public_key), &slen)) return false;
+				//if (!pb_readBytesStrict(out->public_key, sizeof(out->public_key), &slen)) return false;
         out->public_key_len = (uint8_t)slen;
         break;
       }
@@ -271,28 +282,33 @@ bool meshDecodeDeviceMetrics(const uint8_t *buf,uint16_t len,MeshDeviceMetrics_t
     {
       case 1: 
       { 
-        uint64_t v; 
+        uint64_t v;
+				if (wtype != 0) return false;
         if (!pb_readVarint(&v)) return false;
         out->battery_level = (uint32_t)v; 
         break; 
       }
       
       case 2: 
+			if (wtype != 5) return false;
       if (!pb_readFloat(&out->voltage)) return false; 
       break;
       
-      case 3: 
+      case 3:
+			if (wtype != 5) return false;
       if (!pb_readFloat(&out->channel_utilization)) return false; 
       break;
       
       case 4: 
-      if (!pb_readFloat(&out->air_util_tx)) return false; 
+      if (wtype != 5) return false;
+			if (!pb_readFloat(&out->air_util_tx)) return false; 
       break;
       
       case 5: 
       { 
         uint64_t v; 
-        if (!pb_readVarint(&v)) return false;
+        if (wtype != 0) return false;
+				if (!pb_readVarint(&v)) return false;
         out->uptime_seconds = (uint32_t)v; 
         break; 
       }
@@ -319,7 +335,8 @@ bool meshDecodeTelemetry(const uint8_t *buf,uint16_t len,MeshTelemetry_t *out)
     switch (field) 
     {
       case 1: // time
-      if (!pb_readFixed32(&out->time)) return false;
+      if (wtype != 5) return false;
+			if (!pb_readFixed32(&out->time)) return false;
       break;
       case 2: 
       { // device_metrics (submessage)
@@ -416,6 +433,10 @@ bool meshDecodeRouting(const uint8_t* buf, size_t len, MeshRouting_t* out)
 				if (wtype != 0) return false;
 				uint64_t v;
 				if (!pb_readVarint(&v)) return false;
+				// [SEC-12]: an error code that does not fit is not a code.
+				// Cutting it to 8 bits used to turn 256 into
+				// MESH_ROUTING_NONE, which is what an ACK carries.
+				if (v > 0xFFu) return false;
 				out->error = (MeshRoutingError_t)(uint8_t)v;
 				out->has_error = true;
 				break;
@@ -454,6 +475,8 @@ uint16_t meshEncodeData(uint8_t *buf, uint16_t capacity,
   return pb_written();
 }
 
+
+
 /**
  * Encode a meshtastic.User protobuf.
  * Fields match meshDecodeUser: 1=id, 2=long_name, 3=short_name, 5=hw_model, 8=public_key.
@@ -486,4 +509,13 @@ uint16_t meshEncodeUser(uint8_t *buf, uint16_t capacity,
     if (!pb_writeBytes(8, public_key, public_key_len)) return 0;
   }
   return pb_written();
+}
+
+uint16_t meshEncodeRouting(uint8_t* buf, size_t cap, const MeshRouting_t* r) 
+{
+	if (r != NULL && r->has_error) 
+	{
+		if (!pb_writeVarintField(3, (uint64_t)r->error)) return 0;
+	}
+	return pb_written();
 }

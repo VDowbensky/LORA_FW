@@ -337,7 +337,7 @@
             <v6Rtti>0</v6Rtti>
             <VariousControls>
               <MiscControls></MiscControls>
-              <Define>AT32F413CBT7,USE_STDPERIPH_DRIVER,CFG_TUD_ENABLED=1</Define>
+              <Define>AT32F413CBT7,USE_STDPERIPH_DRIVER,CFG_TUD_ENABLED=1,CFG_TUSB_MCU=OPT_MCU_AT32F413</Define>
               <Undefine></Undefine>
               <IncludePath>..\app;..\cli;..\libraries\drivers\inc;..\libraries\cmsis\cm4\core_support;..\libraries\cmsis\cm4\device_support;..\mesh;..\middlewares\usbd_class\cdc;..\middlewares\usbd_drivers\inc;..\periph;..\SSD1306;..\radiohal;..\radioproc;..\radiofunc;..\..\radiodriver\llcc68;..\..\radiodriver\lr11xx;..\..\radiodriver\lr20xx;..\..\radiodriver\pan3029;..\..\radiodriver\sx126x;..\..\radiodriver\sx128x;..\..\radiodriver\sx127x;..\tinyUSB\hw;..\tinyUSB;..\tinyUSB\src\class\cdc;..\tinyUSB\src\common;..\tinyUSB\src\device;..\tinyUSB\src;..\tinyUSB\src\portable\st\stm32_fsdev</IncludePath>
             </VariousControls>
@@ -1022,11 +1022,6 @@
               <FilePath>..\tinyUSB\src\device\usbd.c</FilePath>
             </File>
             <File>
-              <FileName>usbd_control.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\tinyUSB\src\device\usbd_control.c</FilePath>
-            </File>
-            <File>
               <FileName>tusb_fifo.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\tinyUSB\src\common\tusb_fifo.c</FilePath>
@@ -1042,14 +1037,19 @@
               <FilePath>..\tinyUSB\hw\at32f413_clock.c</FilePath>
             </File>
             <File>
-              <FileName>dcd_stm32_fsdev.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\tinyUSB\src\portable\st\stm32_fsdev\dcd_stm32_fsdev.c</FilePath>
-            </File>
-            <File>
               <FileName>fsdev_common.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\tinyUSB\src\portable\st\stm32_fsdev\fsdev_common.c</FilePath>
+            </File>
+            <File>
+              <FileName>usbd_control.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\tinyUSB\src\device\usbd_control.c</FilePath>
+            </File>
+            <File>
+              <FileName>dcd_stm32_fsdev.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\tinyUSB\src\portable\st\stm32_fsdev\dcd_stm32_fsdev.c</FilePath>
             </File>
           </Files>
         </Group>

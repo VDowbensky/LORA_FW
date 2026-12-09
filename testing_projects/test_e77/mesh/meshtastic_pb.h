@@ -126,7 +126,6 @@ typedef struct
 }MeshTextMessage_t;
 
 bool meshDecodeTextMessage(const uint8_t *buf,uint16_t len,MeshTextMessage_t *out);
-
 bool meshDecodeDeviceMetrics(const uint8_t *buf, uint16_t len,MeshDeviceMetrics_t *out);
 bool meshDecodeTelemetry(const uint8_t *buf, uint16_t len, MeshTelemetry_t *out);
 
@@ -162,5 +161,6 @@ typedef struct
 }MeshRouting_t;  
 
 bool meshDecodeRouting(const uint8_t* buf, size_t len, MeshRouting_t* out);
+uint16_t meshEncodeRouting(uint8_t* buf, size_t cap, const MeshRouting_t* r); 
                                      
 #endif

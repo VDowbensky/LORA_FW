@@ -81,3 +81,46 @@ int main(void)
   else printf("Failed to decode Base64 PSK.\n");
   return 0;
 }
+
+#include <stddef.h>
+#include <stdint.h>
+#include <string.h>
+#include <stdbool.h>
+
+/**
+ * Expands a decoded Meshtastic PSK according to firmware rules:
+ *  - 0 bytes or 1 byte == 0x00 -> No encryption (out_len = 0)
+ *  - 1 byte (0x01..0xFF)       -> Expands to 16-byte AES-128 default key variant
+ *  - 16 or 32 bytes            -> Kept as-is (AES-128 / AES-256)
+ *
+ * @param key_buf  Buffer containing decoded PSK (must be at least 32 bytes capacity)
+ * @param key_len  Pointer to current decoded length; updated to expanded length (0, 16, or 32)
+ * @return         true if valid key length, false if invalid length (e.g., 2..15 bytes)
+ */
+bool meshtastic_expand_psk(uint8_t *key_buf, size_t *key_len) 
+{
+  if (!key_buf || !key_len) return false;
+  static const uint8_t default_psk[16] = 
+  {
+    0xd4, 0xf1, 0xbb, 0x3a, 0x20, 0x29, 0x07, 0x59,
+    0xf0, 0xbc, 0xff, 0xab, 0xcf, 0x4e, 0x69, 0x01
+  };
+  if (*key_len == 0) return true; // No encryption
+  if (*key_len == 1) 
+  {
+    uint8_t shorthand = key_buf[0];
+    if (shorthand == 0x00) 
+    {
+      *key_len = 0; // 0x00 disables encryption
+      return true;
+    }
+    memcpy(key_buf, default_psk, sizeof(default_psk));
+    key_buf[15] = (uint8_t)(key_buf[15] + (shorthand - 1));
+    *key_len = 16;
+    return true;
+  }
+  // Standard AES-128 (16 bytes) or AES-256 (32 bytes)
+  if (*key_len == 16 || *key_len == 32) return true;
+  return false; // Invalid PSK length
+}
+

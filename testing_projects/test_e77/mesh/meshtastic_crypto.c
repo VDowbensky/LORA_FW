@@ -53,6 +53,8 @@ bool meshCryptCtr(const MeshCryptoKey_t *key, uint8_t nonce[16], uint8_t *data, 
     {
       if (++counter_block[i] != 0) break;
     }
+//    volatile unsigned char* v = static_cast<volatile unsigned char*>(p);
+//    while (n--) *v++ = 0;
   }
   return true;
 }

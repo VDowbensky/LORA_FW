@@ -47,7 +47,7 @@
 //--------------------------------------------------------------------
 // COMMON CONFIGURATION
 //--------------------------------------------------------------------
-#define CFG_TUSB_MCU 		OPT_MCU_AT32F413
+//#define CFG_TUSB_MCU 		OPT_MCU_AT32F413
 // defined by board.mk
 #ifndef CFG_TUSB_MCU
 #error CFG_TUSB_MCU must be defined
@@ -109,7 +109,7 @@
 // CDC FIFO size of TX and RX
 #define CFG_TUD_CDC_RX_BUFSIZE   (TUD_OPT_HIGH_SPEED ? 512 : 64)
 #define CFG_TUD_CDC_TX_BUFSIZE   (TUD_OPT_HIGH_SPEED ? 512 : 64)
-
+//#define CFG_TUD_CDC_TX_BUFSIZE   64
 // CDC Endpoint transfer buffer size, more is faster
 // Leave it as default size (512 for HS, 64 for FS) unless your host application
 // is able to send ZLP (Zero Length Packet) to terminate transfer !

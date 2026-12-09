@@ -144,7 +144,6 @@ int main(void)
     .speed = TUSB_SPEED_AUTO //TUSB_SPEED_HIGH
   };
   tusb_init(0, &dev_init);
-	
 	txled_on();
 	rxled_on();
 	delay_ms(3000); //for USB enumeration
@@ -191,7 +190,7 @@ int main(void)
   while(1)
   {
     /* add user code begin 3 */
-		usb_task();
+		//usb_task();
 		radio_proc();
 		cli_proc();
 		if(SecFlag)

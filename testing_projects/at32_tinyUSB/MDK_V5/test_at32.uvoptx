@@ -159,7 +159,7 @@
           <Type>0</Type>
           <LineNumber>28</LineNumber>
           <EnabledFlag>1</EnabledFlag>
-          <Address>134229088</Address>
+          <Address>134229532</Address>
           <ByteObject>0</ByteObject>
           <HtxType>0</HtxType>
           <ManyObjects>0</ManyObjects>
@@ -231,6 +231,21 @@
           <count>11</count>
           <WinNumber>1</WinNumber>
           <ItemText>digits</ItemText>
+        </Ww>
+        <Ww>
+          <count>12</count>
+          <WinNumber>1</WinNumber>
+          <ItemText>cdc_tx_ring</ItemText>
+        </Ww>
+        <Ww>
+          <count>13</count>
+          <WinNumber>1</WinNumber>
+          <ItemText>cdc_rx_mem</ItemText>
+        </Ww>
+        <Ww>
+          <count>14</count>
+          <WinNumber>1</WinNumber>
+          <ItemText>cdc_tx_mem</ItemText>
         </Ww>
       </WatchWindow1>
       <MemoryWindow1>
@@ -1775,18 +1790,6 @@
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
-      <PathWithFileName>..\tinyUSB\src\device\usbd_control.c</PathWithFileName>
-      <FilenameWithoutPath>usbd_control.c</FilenameWithoutPath>
-      <RteFlg>0</RteFlg>
-      <bShared>0</bShared>
-    </File>
-    <File>
-      <GroupNumber>16</GroupNumber>
-      <FileNumber>115</FileNumber>
-      <FileType>1</FileType>
-      <tvExp>0</tvExp>
-      <tvExpOptDlg>0</tvExpOptDlg>
-      <bDave2>0</bDave2>
       <PathWithFileName>..\tinyUSB\src\common\tusb_fifo.c</PathWithFileName>
       <FilenameWithoutPath>tusb_fifo.c</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
@@ -1794,7 +1797,7 @@
     </File>
     <File>
       <GroupNumber>16</GroupNumber>
-      <FileNumber>116</FileNumber>
+      <FileNumber>115</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -1806,7 +1809,7 @@
     </File>
     <File>
       <GroupNumber>16</GroupNumber>
-      <FileNumber>117</FileNumber>
+      <FileNumber>116</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -1818,13 +1821,25 @@
     </File>
     <File>
       <GroupNumber>16</GroupNumber>
+      <FileNumber>117</FileNumber>
+      <FileType>1</FileType>
+      <tvExp>0</tvExp>
+      <tvExpOptDlg>0</tvExpOptDlg>
+      <bDave2>0</bDave2>
+      <PathWithFileName>..\tinyUSB\src\portable\st\stm32_fsdev\fsdev_common.c</PathWithFileName>
+      <FilenameWithoutPath>fsdev_common.c</FilenameWithoutPath>
+      <RteFlg>0</RteFlg>
+      <bShared>0</bShared>
+    </File>
+    <File>
+      <GroupNumber>16</GroupNumber>
       <FileNumber>118</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
-      <PathWithFileName>..\tinyUSB\src\portable\st\stm32_fsdev\dcd_stm32_fsdev.c</PathWithFileName>
-      <FilenameWithoutPath>dcd_stm32_fsdev.c</FilenameWithoutPath>
+      <PathWithFileName>..\tinyUSB\src\device\usbd_control.c</PathWithFileName>
+      <FilenameWithoutPath>usbd_control.c</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>
     </File>
@@ -1835,8 +1850,8 @@
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
-      <PathWithFileName>..\tinyUSB\src\portable\st\stm32_fsdev\fsdev_common.c</PathWithFileName>
-      <FilenameWithoutPath>fsdev_common.c</FilenameWithoutPath>
+      <PathWithFileName>..\tinyUSB\src\portable\st\stm32_fsdev\dcd_stm32_fsdev.c</PathWithFileName>
+      <FilenameWithoutPath>dcd_stm32_fsdev.c</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>
     </File>

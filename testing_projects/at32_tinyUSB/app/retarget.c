@@ -5,24 +5,6 @@ static bool initialized = false;    /**< Initialize UART/LEUART */
 extern uint32_t Receive_length;
 volatile int txCount = 0;
 
-int RETARGET_WriteChar(char c)
-{
-	uint16_t next = (cdc_tx_ring.head + 1) % cdc_tx_ring.size;
-	// Якщо буфер ОСЬ-ОСЬ ПЕРЕПОВНИТЬСЯ (залишилося мало місця)
-	// або якщо він уже повний (next == tail)
-	while (next == cdc_tx_ring.tail) 
-	{
-		// Примусово виштовхуємо дані в USB, звільняючи місце в кільцевому буфері
-		flush_tx_to_usb();
-	}
-	// Тепер місце точно є, безпечно пушимо з вимкненням переривань
-	__disable_irq();
-	ringbuf_push(&cdc_tx_ring, (uint8_t)c);
-	__enable_irq();
-	return c;
-}
-
-
 void RETARGET_Init(void)
 {
 #if !defined(__CROSSWORKS_ARM) && defined(__GNUC__)
@@ -48,13 +30,13 @@ int RETARGET_ReadChar(void)
 	return ret;
 }
 
-//int RETARGET_WriteChar(char c)
-//{
-//	__disable_irq(); 
-//	ringbuf_push(&cdc_tx_ring,c);
-//	__enable_irq(); 
-//	return c;
-//}
+int RETARGET_WriteChar(char c)
+{
+	__disable_irq(); 
+	ringbuf_push(&cdc_tx_ring,c);
+	__enable_irq(); 
+	return c;
+}
 
 int stdout_putchar(int c, FILE * stream)
 {

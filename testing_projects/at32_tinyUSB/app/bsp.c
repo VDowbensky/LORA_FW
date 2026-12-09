@@ -75,12 +75,7 @@ size_t board_get_unique_id(uint8_t id[], size_t max_len) {
 
 void bsp_timing_irq(void)
 {
-//	if(usb_flag)
-//	{
-//		usb_flag = false;
-//		wk_usb_app_task();
-//	}
-	//usb_task();
+	usb_task();
 	millis++;
 	if(master)
 	{
