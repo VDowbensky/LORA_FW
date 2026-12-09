@@ -10,4 +10,6 @@ void display_status(void);
 void display_scan_rssi(uint32_t freq,float rssi);
 void display_jam_freq(uint32_t freq);
 
+extern bool menu_mode;
+
 #endif

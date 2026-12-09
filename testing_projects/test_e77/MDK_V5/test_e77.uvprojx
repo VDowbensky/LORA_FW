@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define>CORE_CM4,STM32WLE5xx,USE_FULL_LL_DRIVER</Define>
               <Undefine></Undefine>
-              <IncludePath>..\app;..\cli;..\mesh;..\periph;..\radiofunc;..\radiohal;..\radioproc;..\..\radiodriver\sx126x;..\..\stm32wle5\lib\Inc;..\..\stm32wle5\lib\Inc\Legacy;..\..\stm32wle5;..\SSD1306;..\..\micromenu</IncludePath>
+              <IncludePath>..\app;..\cli;..\periph;..\radiofunc;..\radiohal;..\radioproc;..\..\radiodriver\sx126x;..\..\stm32wle5\lib\Inc;..\..\stm32wle5\lib\Inc\Legacy;..\..\stm32wle5;..\SSD1306;..\..\micromenu;..\..\mesh</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -658,29 +658,29 @@
           <GroupName>meshtastic</GroupName>
           <Files>
             <File>
-              <FileName>pb_functions.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\mesh\pb_functions.c</FilePath>
-            </File>
-            <File>
-              <FileName>meshtastic_pb.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\mesh\meshtastic_pb.c</FilePath>
-            </File>
-            <File>
               <FileName>meshtastic.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\mesh\meshtastic.c</FilePath>
+              <FilePath>..\..\mesh\meshtastic.c</FilePath>
             </File>
             <File>
               <FileName>meshtastic_crypto.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\mesh\meshtastic_crypto.c</FilePath>
+              <FilePath>..\..\mesh\meshtastic_crypto.c</FilePath>
             </File>
             <File>
               <FileName>meshtastic_packet.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\mesh\meshtastic_packet.c</FilePath>
+              <FilePath>..\..\mesh\meshtastic_packet.c</FilePath>
+            </File>
+            <File>
+              <FileName>meshtastic_pb.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\mesh\meshtastic_pb.c</FilePath>
+            </File>
+            <File>
+              <FileName>pb_functions.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\mesh\pb_functions.c</FilePath>
             </File>
           </Files>
         </Group>

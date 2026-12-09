@@ -871,8 +871,8 @@
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
-      <PathWithFileName>..\mesh\pb_functions.c</PathWithFileName>
-      <FilenameWithoutPath>pb_functions.c</FilenameWithoutPath>
+      <PathWithFileName>..\..\mesh\meshtastic.c</PathWithFileName>
+      <FilenameWithoutPath>meshtastic.c</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>
     </File>
@@ -883,8 +883,8 @@
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
-      <PathWithFileName>..\mesh\meshtastic_pb.c</PathWithFileName>
-      <FilenameWithoutPath>meshtastic_pb.c</FilenameWithoutPath>
+      <PathWithFileName>..\..\mesh\meshtastic_crypto.c</PathWithFileName>
+      <FilenameWithoutPath>meshtastic_crypto.c</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>
     </File>
@@ -895,8 +895,8 @@
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
-      <PathWithFileName>..\mesh\meshtastic.c</PathWithFileName>
-      <FilenameWithoutPath>meshtastic.c</FilenameWithoutPath>
+      <PathWithFileName>..\..\mesh\meshtastic_packet.c</PathWithFileName>
+      <FilenameWithoutPath>meshtastic_packet.c</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>
     </File>
@@ -907,8 +907,8 @@
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
-      <PathWithFileName>..\mesh\meshtastic_crypto.c</PathWithFileName>
-      <FilenameWithoutPath>meshtastic_crypto.c</FilenameWithoutPath>
+      <PathWithFileName>..\..\mesh\meshtastic_pb.c</PathWithFileName>
+      <FilenameWithoutPath>meshtastic_pb.c</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>
     </File>
@@ -919,8 +919,8 @@
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
-      <PathWithFileName>..\mesh\meshtastic_packet.c</PathWithFileName>
-      <FilenameWithoutPath>meshtastic_packet.c</FilenameWithoutPath>
+      <PathWithFileName>..\..\mesh\pb_functions.c</PathWithFileName>
+      <FilenameWithoutPath>pb_functions.c</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>
     </File>

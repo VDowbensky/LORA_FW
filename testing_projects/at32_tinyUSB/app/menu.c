@@ -40,6 +40,7 @@ void add_interval_settings(void);
 void add_power_settings(void);
 
 char key;
+bool menu_mode = false;
 
 void display_main_screen(void)
 {

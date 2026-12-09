@@ -339,7 +339,7 @@
               <MiscControls></MiscControls>
               <Define>AT32F413CBT7,USE_STDPERIPH_DRIVER,CFG_TUD_ENABLED=1,CFG_TUSB_MCU=OPT_MCU_AT32F413</Define>
               <Undefine></Undefine>
-              <IncludePath>..\app;..\cli;..\libraries\drivers\inc;..\libraries\cmsis\cm4\core_support;..\libraries\cmsis\cm4\device_support;..\mesh;..\middlewares\usbd_class\cdc;..\middlewares\usbd_drivers\inc;..\periph;..\SSD1306;..\radiohal;..\radioproc;..\radiofunc;..\..\radiodriver\llcc68;..\..\radiodriver\lr11xx;..\..\radiodriver\lr20xx;..\..\radiodriver\pan3029;..\..\radiodriver\sx126x;..\..\radiodriver\sx128x;..\..\radiodriver\sx127x;..\tinyUSB\hw;..\tinyUSB;..\tinyUSB\src\class\cdc;..\tinyUSB\src\common;..\tinyUSB\src\device;..\tinyUSB\src;..\tinyUSB\src\portable\st\stm32_fsdev</IncludePath>
+              <IncludePath>..\app;..\cli;..\mesh;..\middlewares\usbd_class\cdc;..\middlewares\usbd_drivers\inc;..\periph;..\SSD1306;..\radiohal;..\radioproc;..\radiofunc;..\..\radiodriver\llcc68;..\..\radiodriver\lr11xx;..\..\radiodriver\lr20xx;..\..\radiodriver\pan3029;..\..\radiodriver\sx126x;..\..\radiodriver\sx128x;..\..\radiodriver\sx127x;..\tinyUSB\hw;..\tinyUSB;..\tinyUSB\src\class\cdc;..\tinyUSB\src\common;..\tinyUSB\src\device;..\tinyUSB\src;..\tinyUSB\src\portable\st\stm32_fsdev;..\..\mesh;..\..\AT32F413\drivers\inc;..\..\AT32F413\cmsis\cm4\core_support;..\..\AT32F413\cmsis\cm4\device_support;..\..\AES</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -456,112 +456,112 @@
             <File>
               <FileName>at32f413_acc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\libraries\drivers\src\at32f413_acc.c</FilePath>
+              <FilePath>..\..\AT32F413\drivers\src\at32f413_acc.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_adc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\libraries\drivers\src\at32f413_adc.c</FilePath>
+              <FilePath>..\..\AT32F413\drivers\src\at32f413_adc.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_bpr.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\libraries\drivers\src\at32f413_bpr.c</FilePath>
+              <FilePath>..\..\AT32F413\drivers\src\at32f413_bpr.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_can.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\libraries\drivers\src\at32f413_can.c</FilePath>
+              <FilePath>..\..\AT32F413\drivers\src\at32f413_can.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_crc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\libraries\drivers\src\at32f413_crc.c</FilePath>
+              <FilePath>..\..\AT32F413\drivers\src\at32f413_crc.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_crm.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\libraries\drivers\src\at32f413_crm.c</FilePath>
+              <FilePath>..\..\AT32F413\drivers\src\at32f413_crm.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_debug.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\libraries\drivers\src\at32f413_debug.c</FilePath>
+              <FilePath>..\..\AT32F413\drivers\src\at32f413_debug.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_dma.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\libraries\drivers\src\at32f413_dma.c</FilePath>
+              <FilePath>..\..\AT32F413\drivers\src\at32f413_dma.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_exint.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\libraries\drivers\src\at32f413_exint.c</FilePath>
+              <FilePath>..\..\AT32F413\drivers\src\at32f413_exint.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_flash.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\libraries\drivers\src\at32f413_flash.c</FilePath>
+              <FilePath>..\..\AT32F413\drivers\src\at32f413_flash.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_gpio.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\libraries\drivers\src\at32f413_gpio.c</FilePath>
+              <FilePath>..\..\AT32F413\drivers\src\at32f413_gpio.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_i2c.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\libraries\drivers\src\at32f413_i2c.c</FilePath>
+              <FilePath>..\..\AT32F413\drivers\src\at32f413_i2c.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_misc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\libraries\drivers\src\at32f413_misc.c</FilePath>
+              <FilePath>..\..\AT32F413\drivers\src\at32f413_misc.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_pwc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\libraries\drivers\src\at32f413_pwc.c</FilePath>
+              <FilePath>..\..\AT32F413\drivers\src\at32f413_pwc.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_rtc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\libraries\drivers\src\at32f413_rtc.c</FilePath>
+              <FilePath>..\..\AT32F413\drivers\src\at32f413_rtc.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_sdio.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\libraries\drivers\src\at32f413_sdio.c</FilePath>
+              <FilePath>..\..\AT32F413\drivers\src\at32f413_sdio.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_spi.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\libraries\drivers\src\at32f413_spi.c</FilePath>
+              <FilePath>..\..\AT32F413\drivers\src\at32f413_spi.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_tmr.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\libraries\drivers\src\at32f413_tmr.c</FilePath>
+              <FilePath>..\..\AT32F413\drivers\src\at32f413_tmr.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_usart.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\libraries\drivers\src\at32f413_usart.c</FilePath>
+              <FilePath>..\..\AT32F413\drivers\src\at32f413_usart.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_usb.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\libraries\drivers\src\at32f413_usb.c</FilePath>
+              <FilePath>..\..\AT32F413\drivers\src\at32f413_usb.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_wdt.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\libraries\drivers\src\at32f413_wdt.c</FilePath>
+              <FilePath>..\..\AT32F413\drivers\src\at32f413_wdt.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_wwdt.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\libraries\drivers\src\at32f413_wwdt.c</FilePath>
+              <FilePath>..\..\AT32F413\drivers\src\at32f413_wwdt.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -569,14 +569,14 @@
           <GroupName>cmsis</GroupName>
           <Files>
             <File>
-              <FileName>startup_at32f413.s</FileName>
-              <FileType>2</FileType>
-              <FilePath>.\startup_at32f413.s</FilePath>
-            </File>
-            <File>
               <FileName>system_at32f413.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\libraries\cmsis\cm4\device_support\system_at32f413.c</FilePath>
+              <FilePath>..\..\AT32F413\cmsis\cm4\device_support\system_at32f413.c</FilePath>
+            </File>
+            <File>
+              <FileName>startup_at32f413.s</FileName>
+              <FileType>2</FileType>
+              <FilePath>..\..\AT32F413\cmsis\cm4\device_support\startup\mdk\startup_at32f413.s</FilePath>
             </File>
           </Files>
         </Group>
@@ -639,19 +639,14 @@
               <FilePath>..\app\test_packet.c</FilePath>
             </File>
             <File>
-              <FileName>meshtastic.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\mesh\meshtastic.c</FilePath>
-            </File>
-            <File>
-              <FileName>meshcore.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\mesh\meshcore.c</FilePath>
-            </File>
-            <File>
               <FileName>ring_buffer.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\app\ring_buffer.c</FilePath>
+            </File>
+            <File>
+              <FileName>aes.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\app\aes.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -1050,6 +1045,51 @@
               <FileName>dcd_stm32_fsdev.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\tinyUSB\src\portable\st\stm32_fsdev\dcd_stm32_fsdev.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>mesh</GroupName>
+          <Files>
+            <File>
+              <FileName>meshcore.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\mesh\meshcore.c</FilePath>
+            </File>
+            <File>
+              <FileName>meshtastic.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\mesh\meshtastic.c</FilePath>
+            </File>
+            <File>
+              <FileName>meshtastic_crypto.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\mesh\meshtastic_crypto.c</FilePath>
+            </File>
+            <File>
+              <FileName>meshtastic_packet.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\mesh\meshtastic_packet.c</FilePath>
+            </File>
+            <File>
+              <FileName>meshtastic_pb.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\mesh\meshtastic_pb.c</FilePath>
+            </File>
+            <File>
+              <FileName>pb_functions.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\mesh\pb_functions.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>aes</GroupName>
+          <Files>
+            <File>
+              <FileName>tiny_aes.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\AES\tiny_aes.c</FilePath>
             </File>
           </Files>
         </Group>

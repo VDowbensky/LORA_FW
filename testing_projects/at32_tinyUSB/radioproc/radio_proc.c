@@ -149,7 +149,7 @@ void process_rx_packet(void)
 			case PKT_MESHTASTIC:
 			decode_meshtastic_packet();
 			print_meshtastic_packet();
-			if(!master && rxmessage.destination_id == radioconfig.id) ack_request = true;
+			//if(!master && rxmessage.destination_id == radioconfig.id) ack_request = true;
 			break;
 			
 			case PKT_TESTING:
