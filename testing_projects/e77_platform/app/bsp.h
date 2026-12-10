@@ -24,7 +24,7 @@
 
 #define HW_VERSION    1
 #define FW_VERSION		0
-#define FW_REVISION		1
+#define FW_REVISION		2
 
 #define OLED_ENABLED	1
 
