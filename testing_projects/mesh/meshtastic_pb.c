@@ -36,35 +36,43 @@ bool meshDecodeData(const uint8_t *buf,uint16_t len,MeshData_t *out)
       }
       case 2: 
       { // payload (bytes)
-        if (!pb_readBytes(out->payload,sizeof(out->payload),&out->payload_len)) return false;
+				//if (wtype != 2) return false;
+        if(!pb_readBytes(out->payload,sizeof(out->payload),&out->payload_len)) return false;
+				// [AUD-08]: a payload that does not fit is rejected, not truncated. A shortened payload is a different message.
+				//if(!pb_readBytesStrict(out->payload, sizeof(out->payload), &out->payload_len)) return false;
         break;
       }
       case 3: 
       { // want_response (varint/bool)
         uint64_t v;
+				//if(wtype != 0) return false;
         if (!pb_readVarint(&v)) return false;
         out->want_response = (v != 0);
         break;
       }
       case 4: 
       { // dest (fixed32)
+				//if(wtype != 5) return false;
         if (!pb_readFixed32(&out->dest)) return false;
         break;
       }
       case 5: 
       { // source (fixed32)
+				//if(wtype != 5) return false;
         if (!pb_readFixed32(&out->source)) return false;
         break;
       }
       case 6: 
       { // request_id (fixed32)
-        if (!pb_readFixed32(&out->request_id)) return false;
+        //if(wtype != 5) return false;
+				if (!pb_readFixed32(&out->request_id)) return false;
         break;
       }
       case 9: 
       { // bitfield (varint) — bit 0 = ok_to_mqtt
         uint64_t v;
-        if (!pb_readVarint(&v)) return false;
+        //if(wtype != 0) return false;
+				if (!pb_readVarint(&v)) return false;
         out->bitfield = (uint32_t)v;
         break;
       }
@@ -242,8 +250,8 @@ bool meshDecodeUser(const uint8_t *buf,uint16_t len,MeshUser_t *out)
       case 8: 
       { // public_key
 				if (wtype != 2) return false;
-        if (!pb_readBytes(out->public_key, sizeof(out->public_key), &slen)) return false;
-				//if (!pb_readBytesStrict(out->public_key, sizeof(out->public_key), &slen)) return false;
+        //if (!pb_readBytes(out->public_key, sizeof(out->public_key), &slen)) return false;
+				if (!pb_readBytesStrict(out->public_key, sizeof(out->public_key), &slen)) return false;
         out->public_key_len = (uint8_t)slen;
         break;
       }

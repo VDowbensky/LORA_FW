@@ -22,7 +22,7 @@
 
 #define HW_VERSION				1
 #define FW_VERSION				0
-#define FW_REVISION				1
+#define FW_REVISION				2
 
 #define CPU_CLOCK_HZ			96000000UL
 

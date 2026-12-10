@@ -26,6 +26,7 @@ bool pb_skipField(uint8_t wire_type);
 bool pb_readLengthDelimited(PbCursor_t *sub);
 //Read a length-delimited field into a buffer.
 bool pb_readBytes(uint8_t *out,uint16_t max_len,uint16_t *out_len);
+bool pb_readBytesStrict(uint8_t* out, size_t max_len, uint16_t* out_len);
 //Read a string field (length-delimited bytes interpreted as UTF-8).
 bool pb_readString(char *out,uint16_t max_len,uint16_t *out_len);
 

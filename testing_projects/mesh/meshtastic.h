@@ -30,6 +30,24 @@
 #define HOPSTART_MSK            0xe0
 #define HOPSTART_POS            5
 
+typedef enum 
+{
+	MESHTASTIC_ROLE_CLIENT         = 0,
+	MESHTASTIC_ROLE_CLIENT_MUTE    = 1,
+	MESHTASTIC_ROLE_ROUTER         = 2,
+	MESHTASTIC_ROLE_ROUTER_CLIENT  = 3, // Deprecated
+	MESHTASTIC_ROLE_REPEATER       = 4, // Deprecated
+	MESHTASTIC_ROLE_TRACKER        = 5,
+	MESHTASTIC_ROLE_SENSOR         = 6,
+	MESHTASTIC_ROLE_TAK            = 7,
+	MESHTASTIC_ROLE_CLIENT_HIDDEN  = 8,
+	MESHTASTIC_ROLE_LOST_AND_FOUND = 9,
+	MESHTASTIC_ROLE_TAK_TRACKER    = 10,
+	MESHTASTIC_ROLE_ROUTER_LATE    = 11,
+	MESHTASTIC_ROLE_CLIENT_BASE    = 12
+} meshtastic_role_t;
+
+
 typedef struct
 {
   //0x00	4 bytes	Integer	Packet Header: Destination. The destination's unique NodeID. 0xFFFFFFFF for broadcast. Little Endian.

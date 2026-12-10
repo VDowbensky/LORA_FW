@@ -129,78 +129,143 @@ void print_meshtastic_packet(void)
 	if(rx_packet.via_mqtt) printf("Yes\r\n");
 	else printf("No\r\n");
 	printf("Payload: %d\r\n",rx_packet.payload_len);
-	if(decoded)
+	if(decrypted)
 	{
-		printf("PORTNUM: %d\r\n",MeshData.portnum);
-		switch(MeshData.portnum)
+		printf("DECRYPTED: YES\r\n");
+		if(decoded)
 		{
-			case PORT_TEXT_MESSAGE:
-			printf("%s",textmessage.buf);
-			break;
-			
-			case PORT_POSITION:
+			printf("PORTNUM: %d\r\n",MeshData.portnum);
+			switch(MeshData.portnum)
 			{
-				printf("Lat:%f,Long:%f,Alt:%d\r\n",
-				position.latitude_i/10000000.0f,position.longitude_i/10000000.0f,position.altitude);
+				case PORT_TEXT_MESSAGE:
+				printf("%s",textmessage.buf);
 				break;
-			}
-			case PORT_NODEINFO:
-			{
-				printf("%s,%s,%s,HW=%d\r\n",userinfo.id,userinfo.long_name,userinfo.short_name,userinfo.hw_model);
-				printf("MAC ADDR: ");
-				if(userinfo.has_macaddr)
-				{
-					for(uint8_t i = 0; i < 6; i++) printf("%02X",userinfo.macaddr[i]);
-				}
-				else printf("NONE");
-				printf("\r\n");
-				if(userinfo.is_licensed) printf("Licensed: Yes, ");
-				else printf("Licensed: No, ");
-				if(userinfo.is_unmessagable) printf("Unmessageable: Yes\r\n");
-				else printf("Unmessageable: No\r\n");
-//				printf("Role: ");
-//				switch(userinfo.role)
-//				{
-//					case 
-//				}
-  //uint8_t  public_key[32]; //                        (bytes, field 8)
-  //uint8_t  public_key_len;
-				break;
-			}
-			case PORT_TELEMETRY:
-			{
-				uint32_t days,hours,mins,secs;
-				uint32_t tmp;
-				printf("Batt=%d%%,V=%.2f,ChUtil=%.2f,AirUtil=%.2f\r\n",telemetry.device_metrics.battery_level,telemetry.device_metrics.voltage,telemetry.device_metrics.channel_utilization,
-							telemetry.device_metrics.air_util_tx);
-				days = telemetry.device_metrics.uptime_seconds / 86400;
-				tmp = telemetry.device_metrics.uptime_seconds % 86400;
-				hours = tmp / 3600;
-				tmp = tmp % 3600;
-				mins = tmp / 60;
-				secs = tmp % 60;
-				printf("Uptime:%dd %dh %dm %ds\r\n",days,hours,mins,secs);
-				break;
-			}
 				
-			case PORT_ROUTING:
-			{
-				if(meshrouting.has_error) printf("Routing: ERROR %d\r\n",meshrouting.error);
-				else printf("Routing: OK\r\n");
-			}
+				case PORT_POSITION:
+				{
+					printf("Lat:%f,Long:%f,Alt:%d\r\n",
+					position.latitude_i/10000000.0f,position.longitude_i/10000000.0f,position.altitude);
+					break;
+				}
+				case PORT_NODEINFO:
+				{
+					printf("%s,%s,%s,HW=%d,",userinfo.id,userinfo.long_name,userinfo.short_name,userinfo.hw_model);
+					//role
+					switch(userinfo.role)
+					{
+						case MESHTASTIC_ROLE_CLIENT:
+						printf("CLIENT");
+						break;
+						case MESHTASTIC_ROLE_CLIENT_MUTE:
+						printf("CLIENT_MUTE");
+						break;
+						case MESHTASTIC_ROLE_ROUTER:
+						printf("ROUTER");
+						break;
+						case MESHTASTIC_ROLE_ROUTER_CLIENT:
+						printf("ROUTER_CLIENT");
+						break;
+						case MESHTASTIC_ROLE_REPEATER:
+						printf("REPEATER");
+						break;
+						case MESHTASTIC_ROLE_TRACKER:
+						printf("TRACKER");
+						break;
+						case MESHTASTIC_ROLE_SENSOR:
+						printf("SENSOR");
+						break;
+						case MESHTASTIC_ROLE_TAK:
+						printf("TAK");
+						break;
+						case MESHTASTIC_ROLE_CLIENT_HIDDEN:
+						printf("CLIENT_HIDDEN");
+						break;
+						case MESHTASTIC_ROLE_LOST_AND_FOUND:
+						printf("LOST_AND_FOUND");
+						break;
+						case MESHTASTIC_ROLE_TAK_TRACKER:
+						printf("TAK_TRACKER");
+						break;
+						case MESHTASTIC_ROLE_ROUTER_LATE:
+						printf("ROUTER_LATE");
+						break;
+						case MESHTASTIC_ROLE_CLIENT_BASE:
+						printf("CLIENT_BASE");
+						break;
+						default:
+						printf("UNKNOWN");	
+						break;
+					}
+					printf("\r\n");
+					printf("MAC ADDR: ");
+					if(userinfo.has_macaddr)
+					{
+						for(uint8_t i = 0; i < 6; i++) printf("%02X",userinfo.macaddr[i]);
+					}
+					else printf("NONE");
+					printf("\r\n");
+					printf("PUB_KEY: ");
+					if(userinfo.public_key_len > 0)
+					{
+						for(uint8_t i = 0; i < userinfo.public_key_len; i++) printf("%02X",userinfo.public_key[i]);
+					}
+					else printf("NONE");
+					printf("\r\n");
+					if(userinfo.is_licensed) printf("Licensed: Yes, ");
+					else printf("Licensed: No, ");
+					if(userinfo.is_unmessagable) printf("Unmessageable: Yes\r\n");
+					else printf("Unmessageable: No\r\n");
+	//				printf("Role: ");
+	//				switch(userinfo.role)
+	//				{
+	//					case 
+	//				}
+		//uint8_t  public_key[32]; //                        (bytes, field 8)
+		//uint8_t  public_key_len;
+					break;
+				}
+				case PORT_TELEMETRY:
+				{
+					uint32_t days,hours,mins,secs;
+					uint32_t tmp;
+					printf("Batt=%d%%,V=%.2f,ChUtil=%.2f,AirUtil=%.2f\r\n",telemetry.device_metrics.battery_level,telemetry.device_metrics.voltage,telemetry.device_metrics.channel_utilization,
+								telemetry.device_metrics.air_util_tx);
+					days = telemetry.device_metrics.uptime_seconds / 86400;
+					tmp = telemetry.device_metrics.uptime_seconds % 86400;
+					hours = tmp / 3600;
+					tmp = tmp % 3600;
+					mins = tmp / 60;
+					secs = tmp % 60;
+					printf("Uptime:%dd %dh %dm %ds\r\n",days,hours,mins,secs);
+					break;
+				}
+					
+				case PORT_ROUTING:
+				{
+					if(meshrouting.has_error) printf("Routing: ERROR %d\r\n",meshrouting.error);
+					else printf("Routing: OK\r\n");
+					break;
+				}
 
-			case PORT_ADMIN:
-			case PORT_WAYPOINT:
-			case PORT_TRACEROUTE:
-			case PORT_NEIGHBORINFO:
-			case PORT_UNKNOWN:
-			default:
-			printf("UNKNOWN MESSAGE\r\n");
-			break;
+				case PORT_ADMIN:
+				case PORT_WAYPOINT:
+				case PORT_TRACEROUTE:
+				case PORT_NEIGHBORINFO:
+				case PORT_UNKNOWN:
+				default:
+				printf("UNKNOWN MESSAGE\r\n");
+				break;
+			}
+		}
+		else
+		{
+			for(uint8_t i = 0; i < rx_packet.payload_len; i++) printf("0x%02X,",rx_packet.payload[i]);
+			printf("\r\n");
 		}
 	}
 	else
 	{
+		printf("DECRYPTED: NO\r\n");
 		for(uint8_t i = 0; i < rx_packet.payload_len; i++) printf("0x%02X,",rx_packet.payload[i]);
 		printf("\r\n");
 	}

@@ -431,9 +431,10 @@ int8_t radio_getpktstatus(rxpacketstatus_t *status)
 			return RADIO_OK;
 		}
 		case 3029:
-		status->rssi_pkt = g_RfRxPkt.Rssi; //recompute
-		status->snr_pkt = g_RfRxPkt.Snr; //recompute
-		//status->signal_rssi_pkt = ?
+		status->rssi_pkt = g_RfRxPkt.Rssi;
+		status->snr_pkt = g_RfRxPkt.Snr;
+		if(status->snr_pkt < 0) status->signal_rssi_pkt = status->rssi_pkt + status->snr_pkt;
+		else status->signal_rssi_pkt = status->rssi_pkt;
 		return RADIO_OK;		
     
     default:

@@ -121,10 +121,8 @@ void PAN_irq_handler(void)
 {
   if (CHECK_RF_IRQ()) /* RF interrupt detected, a high level indicates an interrupt */
   {
-    uint8_t Flags;
-
-    Flags = PAN_GetIRQFlag();    /* Get interrupt flags */
-		printf("Flags:0x%02X\r\n",Flags);
+    uint8_t Flags = PAN_GetIRQFlag();    /* Get interrupt flags */
+		//printf("Flags:0x%02X\r\n",Flags);
     if (Flags & PAN_IRQ_TX_DONE) /* Transmit complete interrupt */
     {
       PAN_TurnoffPA();                /* Turn off PA after transmission completes */

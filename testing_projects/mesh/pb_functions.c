@@ -135,6 +135,18 @@ bool pb_readBytes(uint8_t *out,uint16_t max_len,uint16_t *out_len)
   return true;
 }
 
+bool pb_readBytesStrict(uint8_t* out, size_t max_len, uint16_t* out_len) 
+{
+	uint64_t l;
+	if (!pb_readVarint(&l)) return false;
+	if (l > pb_remaining()) return false;
+	if (l > max_len) return false;
+	if (l > 0 && out != NULL) memcpy(out, pb_read_buf + pb_read_pos, (uint16_t)l);
+	pb_read_pos += (size_t)l;
+	if (out_len) *out_len = (size_t)l;
+	return true;
+}
+
 //Read a string field (length-delimited bytes interpreted as UTF-8).
 bool pb_readString(char *out,uint16_t max_len,uint16_t *out_len) 
 {
