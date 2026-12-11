@@ -138,7 +138,7 @@ CommandEntry_t commands[] =
 //    COMMAND_ENTRY("PAN_WRITEREG", "www", cli_pan_writereg, ""),
 //		COMMAND_ENTRY("PAN_DUMPREGS", "www", cli_pan_dumpregs, ""),
                         
-    COMMAND_ENTRY("INIT_CONFIG", "ww", cli_initconfig, ""),
+    COMMAND_ENTRY("INIT_CONFIG", "", cli_initconfig, ""),
 		COMMAND_ENTRY("STORE_CONFIG", "", cli_storeconfig, ""),
     //COMMAND_ENTRY("SET_PACONFIG", "ww", cli_setpaconfig, ""), //technological
 		
@@ -558,7 +558,7 @@ void cli_dumpregs(int argc, char **argv)
 void cli_initconfig(int argc, char **argv)
 {
   printf("INIT_CONFIG: ");
-	int8_t err = radio_initconfig(ciGetUnsigned(argv[1]),ciGetUnsigned(argv[2]));
+	int8_t err = radio_initconfig();
   if(err == RADIO_OK) printf("OK\r\n");
   else printerror(err);
 }

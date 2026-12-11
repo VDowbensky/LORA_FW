@@ -26,7 +26,7 @@ radioconfig_t radioconfig;
 rxpacketstatus_t pktstatus;
 
 //init radio
-int8_t radio_initconfig(uint16_t chip,uint8_t tcxo)
+int8_t radio_initconfig(void)
 {
   radioconfig.id = 0;
 	//modulation
@@ -58,19 +58,14 @@ int8_t radio_initconfig(uint16_t chip,uint8_t tcxo)
 	radioconfig.pair_id = 0;
 	radioconfig.pkt_count = 10;
 	
+	radioconfig.chip = 1262;
+	radioconfig.freq = 433125000;
+	radioconfig.bw = 250; //LORA_BW_250;
+	radioconfig.paylen = 0;
+	//params[64]; //maybe different
+	sx126x_tcxo = 1;
+	sx126x_tcxo_voltage = 2; //1.8V
 	
-    radioconfig.chip = 1262;
-		radioconfig.freq = 433125000;
-		radioconfig.bw = 250; //LORA_BW_250;
-		radioconfig.paylen = 0;
-    //params[64]; //maybe different
-		if(tcxo) 
-		{
-			sx126x_tcxo = 1;
-			sx126x_tcxo_voltage = 2; //1.8V
-		}
-		else sx126x_tcxo = 0;
-		
 	writeconfig();
 	radio_init();
 	return RADIO_OK;

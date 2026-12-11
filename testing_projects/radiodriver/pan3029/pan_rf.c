@@ -988,10 +988,32 @@ void PAN_SetCR(uint8_t CodingRate)
 */
 void PAN_SetCRC(uint8_t CrcMode)
 {
-  /* Page 3, Reg 0x0D, Bit[0] = CRC */
-  PAN_WritePageRegBits(3, 0x0E, CrcMode, 0x08);
-  g_RfCfgParams.CrcMode = (RfCrcModes_t)CrcMode; // save current CRC value
+//  //Page 3, Reg 0x0D, Bit[0] = CRC
+//  PAN_WritePageRegBits(3, 0x0E, CrcMode, 0x08);
+//  g_RfCfgParams.CrcMode = (RfCrcModes_t)CrcMode; // save current CRC value
+	uint8_t tmp = PAN_ReadPageReg(3,0x0e);
+	if (CrcMode == 0) tmp &= ~0x08;
+	else tmp |= 0x08;
+	PAN_WritePageReg(3,0x0e,tmp);
+	g_RfCfgParams.CrcMode = (RfCrcModes_t)CrcMode; // save current CRC value
 }
+
+//uint32_t PAN3029_set_crc(uint32_t crc_val)
+//{
+//    uint8_t temp_val_1;
+//    uint8_t temp_val_2;
+
+//    temp_val_1 = PAN3029_read_spec_page_reg(PAGE3_SEL, 0x0e);
+//    temp_val_2 = ((temp_val_1 & 0xF7) | (crc_val << 3)) ;
+//    if(PAN3029_write_spec_page_reg(PAGE3_SEL, 0x0e, temp_val_2) != OK)
+//    {
+//        return FAIL;
+//    }
+//    else
+//    {
+//        return OK;
+//    }
+//}
 
 /**
 * @brief Set low data rate mode

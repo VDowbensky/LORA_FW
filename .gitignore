@@ -9,3 +9,6 @@
 
 /mesh_sniffer/FW_E77_UART2/Objects
 *.scvd
+/testing_projects/AT32_singleTRX/MDK_V5/objects
+/testing_projects/e77_platform/MDK_V5/Objects
+testing_projects/at32_platform/MDK_V5/JLinkLog.txt

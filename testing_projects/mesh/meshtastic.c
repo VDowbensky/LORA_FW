@@ -132,9 +132,10 @@ void print_meshtastic_packet(void)
 	if(decrypted)
 	{
 		printf("DECRYPTED: YES\r\n");
+		printf("PORTNUM: %d\r\n",MeshData.portnum);
 		if(decoded)
 		{
-			printf("PORTNUM: %d\r\n",MeshData.portnum);
+			//printf("PORTNUM: %d\r\n",MeshData.portnum);
 			switch(MeshData.portnum)
 			{
 				case PORT_TEXT_MESSAGE:

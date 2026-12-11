@@ -104,7 +104,7 @@ typedef struct rx_stats
 }rxstats_t;
 
 //global functions
-int8_t radio_initconfig(uint16_t chip,uint8_t tcxo);
+int8_t radio_initconfig(void);
 int8_t radio_init(void);
 
 int8_t radio_set_freq(uint32_t khz);
