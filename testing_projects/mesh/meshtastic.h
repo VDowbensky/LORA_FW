@@ -4,6 +4,10 @@
 #include "bsp.h"
 #include "radio_proc.h"
 #include "meshtastic_pb.h"
+#include "meshtastic_crypto.h"
+#include "meshtastic_pb.h"
+#include "meshtastic_packet.h"
+#include "meshtastic_pb.h"
 
 
 //Layer 0: LoRa Radio

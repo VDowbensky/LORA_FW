@@ -165,7 +165,7 @@ int8_t SX127x_set_packet_params(uint8_t sync,uint16_t prelen,uint8_t paylen,uint
 	SX127x_write_reg(REG_LR_SYNC,sync);
 	//crc
 	regval = SX127x_read_reg(REG_LR_MODEMCONFIG2);
-	if(radioconfig.crc == true) regval |= LR_CRCON;
+	if(crc == true) regval |= LR_CRCON;
 	else regval &= ~LR_CRCON;
 	SX127x_write_reg(REG_LR_MODEMCONFIG2,regval);
 	

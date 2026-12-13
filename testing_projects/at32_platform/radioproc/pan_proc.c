@@ -9,8 +9,6 @@ int8_t PAN3029_init(void)
 	PAN_set_mod_params(radioconfig.bw,radioconfig.sf,radioconfig.cr,radioconfig.ldropt);
 	PAN_set_packet_params(radioconfig.sync,radioconfig.prelen,radioconfig.paylen,radioconfig.header,radioconfig.crc,radioconfig.invertiq);
 	PAN_SetRegulatorMode(USE_LDO);         /* Set the chip to LDO power mode */
-	//PAN_SetChipMode(CHIPMODE_MODE0);
-	//PAN_SetChipMode(CHIPMODE_MODE1);       /* Set the chip mode to MODE1 */
 	//enable interrupts
 	//PAN_SetPageRegBits(0,0x58,PAN_IRQ_TX_DONE | PAN_IRQ_RX_DONE | PAN_IRQ_CRC_ERR);
 	PAN_SetPageRegBits(0,0x58,PAN_IRQ_TX_DONE | PAN_IRQ_RX_DONE);

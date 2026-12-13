@@ -372,12 +372,15 @@ void PAN_SetChipMode(RfChipMode_t ChipMode)
   }
   else
   {
-    /* Mode1 config */
+//    /* Mode1 config */
     PAN_WritePageRegBits(1, 0x25, 4, 0xF0);
     PAN_WritePageRegBits(1, 0x25, 1, 0x08);
     PAN_WritePageRegBits(3, 0x12, 0, 0x04);
     PAN_WritePageRegBits(3, 0x12, 0, 0x10);
     PAN_WritePageRegBits(0, 0x58, 0, 0x04); /* Disable crc interrupt */
+//		uint8_t tempreg = PAN_ReadPageReg(3,0x12);
+//		PAN_WritePageReg(1,0x25,0x48);
+//		PAN_WritePageReg(3,0x12,(0x02|(tempreg&0x08)));
   }
   g_RfCfgParams.ChipMode = ChipMode;
 }
@@ -480,7 +483,7 @@ int8_t PAN_ConfigDefaultParams(void)
 	uint8_t tempreg = PAN_ReadPageReg(3,0x12);
 	PAN_WritePageReg(1,0x25,0x48);
 	PAN_WritePageReg(3,0x12,(0x02 | (tempreg & 0x08)));
-	PAN_SetChipMode(CHIPMODE_MODE1);       /* Set the chip mode to MODE1 */
+	//PAN_SetChipMode(CHIPMODE_MODE1);       /* Set the chip mode to MODE1 */
   return PAN_OK;
 }
 

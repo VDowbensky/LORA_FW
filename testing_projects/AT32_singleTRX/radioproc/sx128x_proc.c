@@ -62,8 +62,8 @@ sx128x_status_t SX128x_set_packet_params(uint8_t sync,uint16_t prelen,uint8_t pa
 	pktparams.pld_len_in_bytes = paylen;
 	if(header == false) pktparams.header_type = SX128X_LORA_RANGING_PKT_EXPLICIT;
 	else pktparams.header_type = SX128X_LORA_RANGING_PKT_IMPLICIT;
-	pktparams.crc_is_on = crc;
-	pktparams.invert_iq_is_on = invertiq;
+	pktparams.crc_is_on = crc & 1;
+	pktparams.invert_iq_is_on = invertiq & 1;
 	sx128x_status_t err = sx128x_set_lora_pkt_params(NULL,&pktparams);
 	if(err != SX128X_STATUS_OK) return (int8_t)err;
 	//set sync

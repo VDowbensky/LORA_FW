@@ -1,9 +1,5 @@
 #include "meshtastic.h"
 #include "menu.h"
-#include "meshtastic_crypto.h"
-#include "meshtastic_pb.h"
-#include "meshtastic_packet.h"
-#include "meshtastic_pb.h"
 
 //extern meshtastic_pkt_t rxmessage;
 extern rxpacketstatus_t pktstatus;

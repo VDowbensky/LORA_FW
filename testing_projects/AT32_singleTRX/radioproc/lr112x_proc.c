@@ -156,8 +156,8 @@ lr11xx_status_t LR112x_set_packet_params(uint8_t sync,uint16_t prelen,uint8_t pa
 	pktparams.preamble_len_in_symb = prelen;
 	pktparams.pld_len_in_bytes = paylen;
 	pktparams.header_type = (lr11xx_radio_lora_pkt_len_modes_t)header;
-	pktparams.crc = (lr11xx_radio_lora_crc_t)crc;
-	pktparams.iq = (lr11xx_radio_lora_iq_t)invertiq;
+	pktparams.crc = (lr11xx_radio_lora_crc_t)(crc & 1);
+	pktparams.iq = (lr11xx_radio_lora_iq_t)(invertiq & 1);
 	lr11xx_status_t err = lr11xx_radio_set_lora_pkt_params(NULL,&pktparams);
 	if(err != LR11XX_STATUS_OK) return (int8_t)err;
 	return lr11xx_radio_set_lora_sync_word(NULL,sync);

@@ -190,6 +190,15 @@ void prepareTxPacket(void)
 			for(i = 0; i < 16; i++) txmessage.payload[i] = i;
 			txlen = 16 + i;
 			memcpy((void*)radio_txbuffer,(void*)&txmessage,txlen);
+			meshBuildPacket(radio_txbuffer,
+                                      0xffffffff,radioconfig.id,0x12345678,
+                                      7, 0,
+                                      true, false,
+                                      0x62,
+                                      0x01, 0xff,
+                                      NULL, 32);
+			
+			
 			printf("TX: %d\r\n",txpacketnumber);
 			break;
 		}

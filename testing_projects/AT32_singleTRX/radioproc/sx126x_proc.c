@@ -92,11 +92,11 @@ sx126x_status_t SX126x_set_packet_params(uint8_t sync,uint16_t prelen,uint8_t pa
 	pktparams.header_type = (sx126x_lora_pkt_len_modes_t)header;
 	pktparams.preamble_len_in_symb = prelen;
 	pktparams.pld_len_in_bytes = paylen;
-	pktparams.crc_is_on = crc;
-	pktparams.invert_iq_is_on = invertiq;
+	pktparams.crc_is_on = crc & 1;
+	pktparams.invert_iq_is_on = invertiq & 1;
 	sx126x_status_t err = sx126x_set_lora_pkt_params(NULL,&pktparams);
 	if(err != SX126X_STATUS_OK) return err;
-	return sx126x_set_lora_sync_word(NULL,radioconfig.sync);
+	return sx126x_set_lora_sync_word(NULL,sync);
 }
 
 

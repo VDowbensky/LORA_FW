@@ -527,3 +527,9 @@ uint16_t meshEncodeRouting(uint8_t* buf, size_t cap, const MeshRouting_t* r)
 	}
 	return pb_written();
 }
+
+//uint16_t meshEncodeTextMessage(MeshTextMessage_t *src)
+//{
+//	snprintf(out->buf,len+3,"%s\r\n",buf);
+//	return pb_written();
+//}

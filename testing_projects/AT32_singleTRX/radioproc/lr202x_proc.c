@@ -207,8 +207,8 @@ lr20xx_status_t LR202x_set_packet_params(uint16_t sync,uint16_t prelen,uint8_t p
 	pktparams.preamble_len_in_symb = prelen;
 	pktparams.pld_len_in_bytes = paylen;
 	pktparams.pkt_mode = (lr20xx_radio_lora_pkt_mode_t)header;
-	pktparams.crc = (lr20xx_radio_lora_crc_t)crc;
-	pktparams.iq = (lr20xx_radio_lora_iq_t)invertiq;
+	pktparams.crc = (lr20xx_radio_lora_crc_t)(crc & 1);
+	pktparams.iq = (lr20xx_radio_lora_iq_t)(invertiq & 1);
 	lr20xx_status_t err = lr20xx_radio_lora_set_packet_params(NULL,&pktparams);
 	if(err != LR20XX_STATUS_OK) return err;
 	return (int8_t)lr20xx_radio_lora_set_syncword(NULL,sync);
