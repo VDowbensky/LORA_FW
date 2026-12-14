@@ -375,12 +375,10 @@ void PAN_SetChipMode(RfChipMode_t ChipMode)
 //    /* Mode1 config */
     PAN_WritePageRegBits(1, 0x25, 4, 0xF0);
     PAN_WritePageRegBits(1, 0x25, 1, 0x08);
-    PAN_WritePageRegBits(3, 0x12, 0, 0x04);
+    PAN_WritePageRegBits(3, 0x12, 0, 0x04); //0x08 - LDRO
+		PAN_WritePageRegBits(3, 0x12, 1, 0x02);
     PAN_WritePageRegBits(3, 0x12, 0, 0x10);
     PAN_WritePageRegBits(0, 0x58, 0, 0x04); /* Disable crc interrupt */
-//		uint8_t tempreg = PAN_ReadPageReg(3,0x12);
-//		PAN_WritePageReg(1,0x25,0x48);
-//		PAN_WritePageReg(3,0x12,(0x02|(tempreg&0x08)));
   }
   g_RfCfgParams.ChipMode = ChipMode;
 }
@@ -477,13 +475,8 @@ int8_t PAN_ConfigDefaultParams(void)
   int i;
   for(i = 0; i < sizeof(g_RfDefaultConfig)/sizeof(PAN_RegCfg_t); i++)
   {
-    PAN_WritePageReg(g_RfDefaultConfig[i].Page, g_RfDefaultConfig[i].Addr, g_RfDefaultConfig[i].Value);
+    PAN_WritePageReg(g_RfDefaultConfig[i].Page, g_RfDefaultConfig[i].Addr, g_RfDefaultConfig[i].Value); //CHIPMODE_MODE1 now default !!!
   }
-	//added for SX126x compatibility - testing needed!!!
-	uint8_t tempreg = PAN_ReadPageReg(3,0x12);
-	PAN_WritePageReg(1,0x25,0x48);
-	PAN_WritePageReg(3,0x12,(0x02 | (tempreg & 0x08)));
-	//PAN_SetChipMode(CHIPMODE_MODE1);       /* Set the chip mode to MODE1 */
   return PAN_OK;
 }
 
@@ -566,6 +559,7 @@ void PAN_ConfigUserParams(void)
   PAN_SetInvertIQ(PAN_IQ_INVERT_DEFAULT); /* Set IQ to non-inverted */
   PAN_SetRegulatorMode(USE_LDO);         /* Set the chip to LDO power mode */
   PAN_SetChipMode(CHIPMODE_MODE0);       /* Set the chip mode to MODE0 */
+	PAN_refresh();
 }
 
 /**
@@ -1682,4 +1676,16 @@ void PAN_IRQ_Process(void)
     if (IRQFlag) PAN_ClrIRQFlag(IRQFlag); /* Clear the remaining interrupt flag */
   }
 }
+
+void PAN_refresh(void)
+{
+	uint8_t tmpreg = PAN_ReadPageReg(0,0); //REG_SYS_CTL
+	tmpreg |= 0x80;
+	PAN_WritePageReg(0,0,tmpreg);
+	tmpreg = PAN_ReadPageReg(0,0);
+	tmpreg &= 0x7F;
+	PAN_WritePageReg(0,0,tmpreg);
+	PAN_ReadPageReg(0,0);
+}
+
 

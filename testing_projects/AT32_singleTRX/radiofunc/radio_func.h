@@ -161,6 +161,7 @@ extern radioconfig_t radioconfig;
 extern rxpacketstatus_t pktstatus;
 
 extern bool packet_sent;
+extern volatile bool tx_busy;
 extern bool packet_received;
 extern bool crc_error; 
 

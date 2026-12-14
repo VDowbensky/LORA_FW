@@ -77,7 +77,9 @@ void radio_proc(void)
 			if(packet_sent)
 			{
 				packet_sent = false;
+				tx_busy = false;
 				txled_off();
+				printf("TX: %d\r\n",txpacketnumber); //temp.
 				radio_rx();
 			}
 			break;
@@ -191,15 +193,21 @@ void prepareTxPacket(void)
 			txlen = 16 + i;
 			memcpy((void*)radio_txbuffer,(void*)&txmessage,txlen);
 			meshBuildPacket(radio_txbuffer,
-                                      0xffffffff,radioconfig.id,0x12345678,
-                                      7, 0,
+                                      0xffffffff,radioconfig.id,0xdeadbeef,
+                                      3, 0,
                                       true, false,
                                       0x62,
-                                      0x01, 0xff,
-                                      NULL, 32);
+                                      0x01, radioconfig.id & 0xff,
+                                      NULL, 0);
+
 			
-			
-			printf("TX: %d\r\n",txpacketnumber);
+//uint16_t meshBuildPacket(uint8_t *out,
+//                                      uint32_t to, uint32_t from, uint32_t id,
+//                                      uint8_t hop_limit, uint8_t hop_start,
+//                                      bool want_ack, bool via_mqtt,
+//                                      uint8_t channel_hash,
+//                                      uint8_t next_hop, uint8_t relay_node,
+//                                      const uint8_t *payload, uint16_t payload_len);
 			break;
 		}
 		

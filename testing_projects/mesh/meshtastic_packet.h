@@ -79,14 +79,7 @@ uint16_t meshBuildPacket(uint8_t *out,
                                       uint8_t next_hop, uint8_t relay_node,
                                       const uint8_t *payload, uint16_t payload_len);
 																			
-uint16_t meshBuildPacket(uint8_t *out,
-                                      uint32_t to, uint32_t from, uint32_t id,
-                                      uint8_t hop_limit, uint8_t hop_start,
-                                      bool want_ack, bool via_mqtt,
-                                      uint8_t channel_hash,
-                                      uint8_t next_hop, uint8_t relay_node,
-                                      const uint8_t *payload, uint16_t payload_len);
-                                      
+                                     
 #endif
 
                                       

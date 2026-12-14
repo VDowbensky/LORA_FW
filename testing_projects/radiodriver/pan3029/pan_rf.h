@@ -1100,6 +1100,8 @@ void PAN_StopTxContinuousWave(void);
 */
 void PAN_IRQ_Process(void);
 
+void PAN_refresh(void);
+
 /** \} defgroup PAN3029/3060 */
 /** \} addtogroup ChirpIOT */
 

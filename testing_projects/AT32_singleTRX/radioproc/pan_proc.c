@@ -9,35 +9,14 @@ int8_t PAN3029_init(void)
 	PAN_set_mod_params(radioconfig.bw,radioconfig.sf,radioconfig.cr,radioconfig.ldropt);
 	PAN_set_packet_params(radioconfig.sync,radioconfig.prelen,radioconfig.paylen,radioconfig.header,radioconfig.crc,radioconfig.invertiq);
 	PAN_SetRegulatorMode(USE_LDO);         /* Set the chip to LDO power mode */
-	//PAN_SetChipMode(CHIPMODE_MODE0);
-	//PAN_SetChipMode(CHIPMODE_MODE1);       /* Set the chip mode to MODE1 */
 	//enable interrupts
 	//PAN_SetPageRegBits(0,0x58,PAN_IRQ_TX_DONE | PAN_IRQ_RX_DONE | PAN_IRQ_CRC_ERR);
 	PAN_SetPageRegBits(0,0x58,PAN_IRQ_TX_DONE | PAN_IRQ_RX_DONE);
+	//PAN_SetPageRegBits(0,0x58,0xff);
+	PAN_refresh();
 	PAN_setopmode(RADIO_OPMODE_RX);
 	return RADIO_OK;
 }
-
-//		if(PAN_Init(radioconfig.freq) != PAN_OK) return RADIO_INVALID_MODE; //in STB3 state
-//		//PAN_SetTxPower(radioconfig.txpower);                    /* Set the power level */
-//		PAN_setpower(radioconfig.txpower);
-//		PAN_SetFreq(radioconfig.freq);          /* Set the frequency */
-//		PAN_SetBW(PAN_bw[radioconfig.bw_index]);              /* Set the bandwidth */
-//		PAN_SetSF(radioconfig.sf);              /* Set the spreading factor */
-//		PAN_SetCR(radioconfig.cr);              /* Set the channel coding rate */
-//		PAN_SetCRC(radioconfig.crc);            /* Set the CRC check. Disable for regular LoRa compatibility! */
-//		PAN_SetLDR(radioconfig.ldropt);            /* Set the low-rate mode */
-//		PAN_SetPreamLen(radioconfig.prelen);  /* Set the preamble length */
-//		PAN_SetInvertIQ(radioconfig.invertiq); /* Set IQ to non-inverted */
-//		PAN_SetSyncWord(radioconfig.sync & 0xff);
-//		PAN_SetRegulatorMode(USE_LDO);         /* Set the chip to LDO power mode */
-//		//PAN_SetChipMode(CHIPMODE_MODE0);
-//		//PAN_SetChipMode(CHIPMODE_MODE1);       /* Set the chip mode to MODE1 */
-//		//enable interrupts
-//		PAN_SetPageRegBits(0,0x58,PAN_IRQ_TX_DONE | PAN_IRQ_RX_DONE | PAN_IRQ_CRC_ERR);
-//		//PAN_SetPageRegBits(0,0x58,0xff);
-//		//STB3 now
-//		radio_rx();
 
 int8_t PAN_set_mod_params(uint16_t bw_khz,uint8_t sf,uint8_t cr,uint8_t ldropt)
 {
@@ -164,4 +143,5 @@ void PAN_irq_handler(void)
     if(Flags) PAN_ClrIRQFlag(Flags); /* Clear the remaining interrupt flags */
   }
 }
+
 

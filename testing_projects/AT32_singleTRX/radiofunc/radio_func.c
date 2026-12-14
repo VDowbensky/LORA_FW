@@ -10,6 +10,7 @@ uint32_t prevfreq;
 //buffers
 uint8_t radio_txbuffer[RADIO_TXBUF_SIZE];
 uint8_t txlen;
+volatile bool tx_busy = false;
 uint8_t radio_rxbuffer[RADIO_RXBUF_SIZE];
 uint8_t rxlen;
 
@@ -262,7 +263,8 @@ int8_t radio_setpktparams(uint16_t sync,uint16_t prelen,uint8_t paylen,uint8_t h
 //send one packet
 int8_t radio_sendpacket(uint8_t *buf)
 {
-  int8_t err = radio_setpktparams(radioconfig.sync,radioconfig.prelen,txlen,radioconfig.header,radioconfig.crc,radioconfig.invertiq);
+  if(tx_busy) return RADIO_BUSY;
+	int8_t err = radio_setpktparams(radioconfig.sync,radioconfig.prelen,txlen,radioconfig.header,radioconfig.crc,radioconfig.invertiq);
 	if(err != RADIO_OK) return err;
 #if RFCHIP == 1276
 	err = sx127x_prepare_tx(buf,txlen);
@@ -283,11 +285,15 @@ int8_t radio_sendpacket(uint8_t *buf)
 	if(err != RADIO_OK) return err;
 #elif RFCHIP == 3029
 	PAN_SetTx(buf, txlen);
+	tx_busy = true;
 	return RADIO_OK;
 #else
 #error RF chip not defined!
 #endif
-	return radio_setopmode(RADIO_OPMODE_TX);
+	err = radio_setopmode(RADIO_OPMODE_TX);
+	if(err == RADIO_OK) tx_busy = true;
+	return err;
+	
 }
 //retrieve packet info
 int8_t radio_getpktstatus(rxpacketstatus_t *status)
