@@ -92,16 +92,16 @@ void radio_proc(void)
 				printf("Header error.\r\n");
 				led_off();
 			}
-			if(RxRestartFlag)
-			{
-				RxRestartFlag = false;
-				led_on();
-				radio_rx();
-//				//SX126X_restart_agc();
-//				radio_init();
-				printf("Restart RX.\r\n");
-				led_off();
-			}
+//			if(RxRestartFlag)
+//			{
+//				RxRestartFlag = false;
+//				led_on();
+//				radio_rx();
+////				//SX126X_restart_agc();
+////				radio_init();
+//				printf("Restart RX.\r\n");
+//				led_off();
+//			}
 			break;
 		}
 		
@@ -204,17 +204,18 @@ void prepareTxPacket(void)
 	{
 		case PKT_MESHTASTIC:
 		{
-			txmessage.destination_id = radioconfig.pair_id;
-			txmessage.sender_id = radioconfig.id;
-			txmessage.packet_id = txpacketnumber;
-			txmessage.relay_node = 0;
-			txmessage.next_hop = 1;
-			txmessage.channel_hash = 0x62;
-			txmessage.flags = (1 << HOPSTART_POS) | (3 << HOPLIMIT_POS); //for test
-			for(i = 0; i < 16; i++) txmessage.payload[i] = i;
-			txlen = 16 + i;
-			memcpy((void*)radio_txbuffer,(void*)&txmessage,txlen);
-			printf("TX: %d\r\n",txpacketnumber);
+//			txmessage.destination_id = radioconfig.pair_id;
+//			txmessage.sender_id = radioconfig.id;
+//			txmessage.packet_id = txpacketnumber;
+//			txmessage.relay_node = 0;
+//			txmessage.next_hop = 1;
+//			txmessage.channel_hash = 0x62;
+//			txmessage.flags = (1 << HOPSTART_POS) | (3 << HOPLIMIT_POS); //for test
+//			for(i = 0; i < 16; i++) txmessage.payload[i] = i;
+//			txlen = 16 + i;
+//			memcpy((void*)radio_txbuffer,(void*)&txmessage,txlen);
+//			printf("TX: %d\r\n",txpacketnumber);
+			meshtastic_build_text_message("Ping-pong-ping-pong");	
 			break;
 		}
 		
