@@ -24,5 +24,6 @@
   ..\radioproc\sx126x_proc.h ..\periph\flash.h ..\radiohal\sx126x_rfsw.h \
   ..\..\radiodriver\sx126x\sx126x_regs.h ..\..\mesh\meshtastic.h \
   ..\..\mesh\meshtastic_pb.h ..\..\mesh\pb_functions.h \
-  ..\app\test_packet.h ..\app\menu.h ..\..\micromenu\micromenu.h \
-  ..\periph\adc.h
+  ..\..\mesh\meshtastic_crypto.h ..\periph\aes.h \
+  ..\..\mesh\meshtastic_packet.h ..\app\test_packet.h ..\app\menu.h \
+  ..\..\micromenu\micromenu.h ..\periph\adc.h

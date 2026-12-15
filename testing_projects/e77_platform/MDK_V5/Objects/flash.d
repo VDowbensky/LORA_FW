@@ -23,5 +23,6 @@
   ..\radioproc\sx126x_proc.h ..\radiohal\sx126x_rfsw.h \
   ..\..\radiodriver\sx126x\sx126x_regs.h ..\..\mesh\meshtastic.h \
   ..\..\mesh\meshtastic_pb.h ..\..\mesh\pb_functions.h \
-  ..\app\test_packet.h ..\SSD1306\gui.h ..\SSD1306\ssd1306.h \
-  ..\SSD1306\ssd1306_interface.h ..\periph\i2c.h
+  ..\..\mesh\meshtastic_crypto.h ..\periph\aes.h \
+  ..\..\mesh\meshtastic_packet.h ..\app\test_packet.h ..\SSD1306\gui.h \
+  ..\SSD1306\ssd1306.h ..\SSD1306\ssd1306_interface.h ..\periph\i2c.h
