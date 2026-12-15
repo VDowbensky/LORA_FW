@@ -1,5 +1,5 @@
-#ifndef __MESHTASTIC_PB_H__
-#define __MESHTASTIC_PB_H__
+#ifndef _MESHTASTIC_PB_H_
+#define _MESHTASTIC_PB_H_
 
 #include <stdint.h>
 #include <stddef.h>
@@ -8,21 +8,6 @@
 #include <math.h>
 #include "pb_functions.h"
 
-// ─── Port Numbers (portnums.pb.h) ──────────────────────────────────────────────
-
-typedef enum
-{
-  PORT_UNKNOWN          = 0,
-  PORT_TEXT_MESSAGE      = 1,
-  PORT_POSITION          = 3,
-  PORT_NODEINFO          = 4,
-  PORT_ROUTING           = 5,
-  PORT_ADMIN             = 6,
-  PORT_WAYPOINT          = 8,
-  PORT_TELEMETRY         = 67,
-  PORT_TRACEROUTE        = 70,
-  PORT_NEIGHBORINFO      = 71,
-}MeshPortNum_t;
 
 typedef enum
 {
@@ -42,6 +27,22 @@ typedef enum
 	MESH_ROUTING_PKI_UNKNOWN_PUBKEY    = 35,
 	MESH_ROUTING_RATE_LIMIT_EXCEEDED   = 38,
 }MeshRoutingError_t;
+
+//////Port Numbers (portnums.pb.h) ----------------------------------------------
+
+typedef enum
+{
+  PORT_UNKNOWN          = 0,
+  PORT_TEXT_MESSAGE      = 1,
+  PORT_POSITION          = 3,
+  PORT_NODEINFO          = 4,
+  PORT_ROUTING           = 5,
+  PORT_ADMIN             = 6,
+  PORT_WAYPOINT          = 8,
+  PORT_TELEMETRY         = 67,
+  PORT_TRACEROUTE        = 70,
+  PORT_NEIGHBORINFO      = 71,
+}MeshPortNum_t;
 
 // ─── Meshtastic Data Envelope ──────────────────────────────────────────────────
 

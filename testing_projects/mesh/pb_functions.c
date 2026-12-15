@@ -171,21 +171,34 @@ uint16_t pb_written(void)
 
 bool pb_writeByte(uint8_t b) 
 {
-  if (pb_write_pos >= pb_write_capacity) return false;
+  if (pb_write_pos >= pb_write_capacity) 
+	{
+		//printf("wr_byte:error\r\n");
+		return false;
+	}
   pb_write_buf[pb_write_pos++] = b;
+	//printf("wr_byte:ok\r\n");
   return true;
 }
 
 bool pb_writeVarint(uint64_t val) 
 {
-  do 
+  
+	do 
   {
     uint8_t b = val & 0x7F;
     val >>= 7;
     if (val) b |= 0x80;
-    if (!pb_writeByte(b)) return false;
+    if (!pb_writeByte(b)) 
+		{
+			//printf("wr_varint:error\r\n");
+			return false;
+		}
   } while (val);
-  return true;
+	{
+		//printf("wr_varint:ok\r\n");
+		return true;
+	}
 }
 
 bool pb_writeTag(uint32_t field, uint8_t wire_type) 

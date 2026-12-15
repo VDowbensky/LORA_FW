@@ -86,6 +86,36 @@ bool meshDecodeData(const uint8_t *buf,uint16_t len,MeshData_t *out)
 }
 
 /**
+ * Encode a meshtastic.Data protobuf.
+ * Returns encoded length, or 0 on failure.
+ */
+uint16_t meshEncodeData(uint8_t *buf, uint16_t capacity,
+                                     MeshPortNum_t portnum,
+                                     const uint8_t *payload, uint16_t payload_len,
+                                     bool want_response,
+                                     bool ok_to_mqtt)
+{
+  pb_write_pos = 0;
+	pb_write_capacity = capacity;
+	if (!pb_writeVarintField(1, (uint64_t)portnum)) return 0;
+  if (payload_len > 0)
+  {
+    if (!pb_writeBytes(2, payload, payload_len)) return 0;
+  }
+  if (want_response)
+  {
+    if (!pb_writeVarintField(3, 1)) return 0;
+  }
+  if (ok_to_mqtt)
+  {
+    if (!pb_writeVarintField(9, 1)) return 0;  // bitfield bit 0 = ok_to_mqtt
+  }
+	memcpy(buf,pb_write_buf,pb_write_pos);
+	return pb_write_pos;
+  //return pb_written();
+}
+
+/**
  * Protobuf validation callback for MeshChannelTable::tryDecrypt().
  * Returns true if the decrypted bytes parse as a valid Data message.
  */
@@ -273,6 +303,40 @@ bool meshDecodeUser(const uint8_t *buf,uint16_t len,MeshUser_t *out)
   return true;
 }
 
+/**
+ * Encode a meshtastic.User protobuf.
+ * Fields match meshDecodeUser: 1=id, 2=long_name, 3=short_name, 5=hw_model, 8=public_key.
+ * Returns encoded length, or 0 on failure.
+ */
+uint16_t meshEncodeUser(uint8_t *buf, uint16_t capacity,
+                                     const char *id, const char *long_name,
+                                     const char *short_name, uint16_t hw_model,
+                                     const uint8_t *public_key,
+                                     uint8_t public_key_len) 
+{
+  if (id && id[0])
+  {
+    if (!pb_writeString(1, id)) return 0;
+  }
+  if (long_name && long_name[0]) 
+  {
+    if (!pb_writeString(2, long_name)) return 0;
+  }
+  if (short_name && short_name[0]) 
+  {
+    if (!pb_writeString(3, short_name)) return 0;
+  }
+  if (hw_model)
+  {
+    if (!pb_writeVarintField(5, hw_model)) return 0;
+  }
+  if (public_key && public_key_len > 0)
+  {
+    if (!pb_writeBytes(8, public_key, public_key_len)) return 0;
+  }
+  return pb_written();
+}
+
 // ─── Telemetry (Device Metrics subset) ─────────────────────────────────────────
 
 bool meshDecodeDeviceMetrics(const uint8_t *buf,uint16_t len,MeshDeviceMetrics_t *out)
@@ -328,6 +392,7 @@ bool meshDecodeDeviceMetrics(const uint8_t *buf,uint16_t len,MeshDeviceMetrics_t
   return true;
 }
 
+/////////////////////////Telemetry///////////////////////////
 bool meshDecodeTelemetry(const uint8_t *buf,uint16_t len,MeshTelemetry_t *out)
 {
 	pb_read_pos = 0;
@@ -409,6 +474,7 @@ bool meshDecodeTelemetry(const uint8_t *buf,uint16_t len,MeshTelemetry_t *out)
   return true;
 }
 
+///////////////////////////Text////////////////////////////////////////////
 bool meshDecodeTextMessage(const uint8_t *buf,uint16_t len,MeshTextMessage_t *out)
 {
 	out->len = buf[3];
@@ -416,6 +482,7 @@ bool meshDecodeTextMessage(const uint8_t *buf,uint16_t len,MeshTextMessage_t *ou
 	return true;
 }
 
+///////////////////////Routing//////////////////////////////////
 bool meshDecodeRouting(const uint8_t* buf, size_t len, MeshRouting_t* out) 
 {
 	if (out == NULL) return false;
@@ -457,68 +524,6 @@ bool meshDecodeRouting(const uint8_t* buf, size_t len, MeshRouting_t* out)
 	return true;
 }
 
-/**
- * Encode a meshtastic.Data protobuf.
- * Returns encoded length, or 0 on failure.
- */
-uint16_t meshEncodeData(uint8_t *buf, uint16_t capacity,
-                                     MeshPortNum_t portnum,
-                                     const uint8_t *payload, uint16_t payload_len,
-                                     bool want_response,
-                                     bool ok_to_mqtt)
-{
-  if (!pb_writeVarintField(1, (uint64_t)portnum)) return 0;
-  if (payload_len > 0)
-  {
-    if (!pb_writeBytes(2, payload, payload_len)) return 0;
-  }
-  if (want_response)
-  {
-    if (!pb_writeVarintField(3, 1)) return 0;
-  }
-  if (ok_to_mqtt)
-  {
-    if (!pb_writeVarintField(9, 1)) return 0;  // bitfield bit 0 = ok_to_mqtt
-  }
-  return pb_written();
-}
-
-
-
-/**
- * Encode a meshtastic.User protobuf.
- * Fields match meshDecodeUser: 1=id, 2=long_name, 3=short_name, 5=hw_model, 8=public_key.
- * Returns encoded length, or 0 on failure.
- */
-uint16_t meshEncodeUser(uint8_t *buf, uint16_t capacity,
-                                     const char *id, const char *long_name,
-                                     const char *short_name, uint16_t hw_model,
-                                     const uint8_t *public_key,
-                                     uint8_t public_key_len) 
-{
-  if (id && id[0])
-  {
-    if (!pb_writeString(1, id)) return 0;
-  }
-  if (long_name && long_name[0]) 
-  {
-    if (!pb_writeString(2, long_name)) return 0;
-  }
-  if (short_name && short_name[0]) 
-  {
-    if (!pb_writeString(3, short_name)) return 0;
-  }
-  if (hw_model)
-  {
-    if (!pb_writeVarintField(5, hw_model)) return 0;
-  }
-  if (public_key && public_key_len > 0)
-  {
-    if (!pb_writeBytes(8, public_key, public_key_len)) return 0;
-  }
-  return pb_written();
-}
-
 uint16_t meshEncodeRouting(uint8_t* buf, size_t cap, const MeshRouting_t* r) 
 {
 	if (r != NULL && r->has_error) 
@@ -527,6 +532,7 @@ uint16_t meshEncodeRouting(uint8_t* buf, size_t cap, const MeshRouting_t* r)
 	}
 	return pb_written();
 }
+
 
 //uint16_t meshEncodeTextMessage(MeshTextMessage_t *src)
 //{

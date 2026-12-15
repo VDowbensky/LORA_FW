@@ -31,7 +31,7 @@ uint32_t meshSlotTimeMs(MeshModemPreset_t preset)
  *
  * `channel_util_pct`: current channel utilization 0-100
  */
-uint32_t meshTxDelayMs(MeshModemPreset preset, float channel_util_pct = 0) 
+uint32_t meshTxDelayMs(MeshModemPreset_t preset, float channel_util_pct = 0) 
 {
   uint32_t slot = meshSlotTimeMs(preset);
   // CW size scales with channel utilization
@@ -49,7 +49,7 @@ uint32_t meshTxDelayMs(MeshModemPreset preset, float channel_util_pct = 0)
  * ROUTER role: shorter delay (random within 2*CWsize slots).
  * CLIENT/ROUTER_LATE: offset by 2*CWmax*slot + random within CWsize slots.
  */
-uint32_t meshRebroadcastDelayMs(MeshModemPreset preset, MeshRole role, float snr) 
+uint32_t meshRebroadcastDelayMs(MeshModemPreset preset, MeshRole_t role, float snr) 
 {
   uint32_t slot = meshSlotTimeMs(preset);
   // Map SNR [-20, 10] → CW [CWmin, CWmax]

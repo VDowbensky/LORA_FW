@@ -1,14 +1,11 @@
-#ifndef _MESH_PACKET_H_
-#define _MESH_PACKET_H_
+#ifndef _MESHTASTIC_H_
+#define _MESHTASTIC_H_
 
 #include "bsp.h"
 #include "radio_proc.h"
 #include "meshtastic_pb.h"
 #include "meshtastic_crypto.h"
-#include "meshtastic_pb.h"
 #include "meshtastic_packet.h"
-#include "meshtastic_pb.h"
-
 
 //Layer 0: LoRa Radio
 //All data is converted into LoRa symbols which are sent to the radio for transmission. The details are described elsewhere, but it is worth noting that 
@@ -74,5 +71,7 @@ typedef struct
 
 void decode_meshtastic_packet(void);
 void print_meshtastic_packet(void);
+
+void meshtastic_build_text_message(const char *msg);
 
 #endif

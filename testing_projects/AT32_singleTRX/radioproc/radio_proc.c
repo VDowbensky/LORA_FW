@@ -182,32 +182,7 @@ void prepareTxPacket(void)
 	{
 		case PKT_MESHTASTIC:
 		{
-			txmessage.destination_id = radioconfig.pair_id;
-			txmessage.sender_id = radioconfig.id;
-			txmessage.packet_id = txpacketnumber;
-			txmessage.relay_node = 0;
-			txmessage.next_hop = 1;
-			txmessage.channel_hash = 0x62;
-			txmessage.flags = (1 << HOPSTART_POS) | (3 << HOPLIMIT_POS); //for test
-			for(i = 0; i < 16; i++) txmessage.payload[i] = i;
-			txlen = 16 + i;
-			memcpy((void*)radio_txbuffer,(void*)&txmessage,txlen);
-			meshBuildPacket(radio_txbuffer,
-                                      0xffffffff,radioconfig.id,0xdeadbeef,
-                                      3, 0,
-                                      true, false,
-                                      0x62,
-                                      0x01, radioconfig.id & 0xff,
-                                      NULL, 0);
-
-			
-//uint16_t meshBuildPacket(uint8_t *out,
-//                                      uint32_t to, uint32_t from, uint32_t id,
-//                                      uint8_t hop_limit, uint8_t hop_start,
-//                                      bool want_ack, bool via_mqtt,
-//                                      uint8_t channel_hash,
-//                                      uint8_t next_hop, uint8_t relay_node,
-//                                      const uint8_t *payload, uint16_t payload_len);
+			meshtastic_build_text_message("Ping-pong-ping-pong");		
 			break;
 		}
 		
@@ -219,6 +194,7 @@ void prepareTxPacket(void)
 		default:
 		break;
 	}
+	txpacketnumber++;
 }
 
 void prepareAckPacket(void)

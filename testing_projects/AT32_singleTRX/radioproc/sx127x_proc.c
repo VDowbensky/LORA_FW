@@ -13,7 +13,7 @@ int8_t SX127x_init(void)
 	//maybe small delay
 	delay_ms(10);
 	SX127x_setopmode(RADIO_OPMODE_STBYRC);
-	printf("");
+	printf("SX1276opmode: STBYRC\r\n");
 	delay_ms(10);
 	SX127x_set_rf_freq(radioconfig.freq,true);
 	//set parameters

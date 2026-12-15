@@ -1,6 +1,8 @@
 #include "meshtastic.h"
 #include "menu.h"
 
+uint16_t meshtastic_buildTx(uint8_t channel_hash,uint32_t to,MeshPortNum_t portnum,const uint8_t *payload, uint16_t payload_len,bool want_ack,bool ok_to_mqtt,uint8_t *out,uint8_t tx_hop_limit);
+
 //extern meshtastic_pkt_t rxmessage;
 extern rxpacketstatus_t pktstatus;
 
@@ -8,6 +10,8 @@ bool try_decrypt_payload(void);
 uint8_t portnum;
 bool decrypted = false;
 bool decoded = false;
+
+
 
 MeshRxPacket_t rx_packet;
 MeshData_t MeshData;
@@ -43,6 +47,7 @@ void decode_meshtastic_packet(void)
 	decrypted = false;
 	decoded = false;
 	//decrypt and decode payload here
+	//PKI decrypt first, then channel decrypt. If not decrypted - route 
 	decrypted = meshDecrypt(&CryptoKey,rx_packet.from,rx_packet.id,rx_packet.payload,rx_packet.payload_len);
 	if(decrypted)
 	{
@@ -290,4 +295,30 @@ void print_meshtastic_packet(void)
 	}
 #endif
 	crc_error = false;
+}
+
+
+//uint16_t meshtastic_buildTx(uint8_t channel_idx,uint32_t to,MeshPortNum_t portnum,const uint8_t *payload, uint16_t payload_len,bool want_ack,bool ok_to_mqtt,uint8_t *out,uint8_t tx_hop_limit)
+uint16_t meshtastic_buildTx(uint8_t channel_hash,uint32_t to,MeshPortNum_t portnum,const uint8_t *payload, uint16_t payload_len,bool want_ack,bool ok_to_mqtt,uint8_t *out,uint8_t tx_hop_limit)
+{
+  // Note: ROLE_CLIENT_MUTE only suppresses rebroadcasting others' packets,
+  // not originating our own. Relay filtering happens in the RX path.
+  uint8_t data_buf[240];
+  uint16_t data_len = meshEncodeData(data_buf,sizeof(data_buf),portnum,payload,payload_len,false,ok_to_mqtt);
+  if (data_len == 0) return 0;
+  // Encrypt with channel PSK
+  uint32_t pkt_id = txpacketnumber;
+	if(!meshEncrypt(&CryptoKey,radioconfig.id,pkt_id,data_buf,data_len)) return 0;
+  // Build frame — hop_start always equals hop_limit for originating packets
+  // via_mqtt=false: we never originate from MQTT (via_mqtt means "came from MQTT")
+  uint8_t hop_limit = tx_hop_limit & 0x07;  // clamp to 3-bit field
+  uint8_t hop_start = hop_limit;
+  return meshBuildPacket(out,to,radioconfig.id, pkt_id,hop_limit, hop_start,want_ack,false,  // via_mqtt=false always
+                          channel_hash,0,0,  // next_hop, relay_node
+                          data_buf, data_len);
+}
+
+void meshtastic_build_text_message(const char *msg)
+{
+	txlen = meshtastic_buildTx(0x62,0xffffffff,PORT_TEXT_MESSAGE,(uint8_t*)&msg[0],strlen(msg),false,false,radio_txbuffer,7);
 }

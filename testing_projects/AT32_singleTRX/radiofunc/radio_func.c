@@ -691,7 +691,6 @@ int8_t radio_writereg(uint32_t reg,uint32_t val)
 			if(reg > 0x3f) return RADIO_INVALID_PARAMETER;
 			SX127x_write_reg(reg,regval);
 			return RADIO_OK;
-		}
 #elif RFCHIP == 1262
 			uint8_t regval = val & 0xff;
 			if(reg > 0xffff) return RADIO_INVALID_PARAMETER;

@@ -45,5 +45,8 @@ bool pb_writeFixed32Field(uint32_t field, uint32_t val);
 extern uint16_t pb_read_pos;
 extern uint16_t pb_read_len;
 extern uint8_t pb_read_buf[];
+extern uint16_t pb_write_pos;
+extern uint16_t pb_write_capacity;
+extern uint8_t pb_write_buf[];
 
 #endif
